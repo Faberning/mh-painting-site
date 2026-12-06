@@ -47,22 +47,22 @@ export const RING: Record<string, RingLinks> = {
     gbpPost: "https://local.google.com/place?id=7826564831162918593&use=posts&lpsid=CAIQACoeChxtc3BfaDprdVpDcmd3OENDX2pmZHFSOURaMWZB",
     // Facebook post on Max's Page, posted 2026-11-20.
     facebookPost: "https://www.facebook.com/890262937512763/posts/122145148497240802",
-    // Video WRvRv6pq1BM was uploaded PRIVATE on 2026-11-20. Uncomment once
-    // Freddie sets it Public, with uploadDate from the API's publishedAt.
-    // video: { id: "WRvRv6pq1BM", uploadDate: "<publishedAt>",
-    //   title: "Painting a Millwater House: What We Found Under the Paint | mh painting",
-    //   description: "Many Millwater homes are reaching their first exterior repaint." },
+    // Video WRvRv6pq1BM, public on Max's channel since 2026-12-06 (YouTube
+    // publishedAt 2026-12-06T02:17:48Z).
+    video: { id: "WRvRv6pq1BM", uploadDate: "2026-12-06T02:17:48Z",
+      title: "Painting a Millwater House: What We Found Under the Paint | mh painting",
+      description: "Many Millwater homes are reaching their first exterior repaint. On a Pioneer Rise house the weatherboard paint was flaking back to bare wood because the factory primer had failed, so we sanded back to sound paint and bare weatherboard before any undercoat went on." },
   },
   "/house-painting-rodney/": {
     // localPosts/3973761207060502823, posted 2026-11-12.
     gbpPost: "https://local.google.com/place?id=7826564831162918593&use=posts&lpsid=CAIQACoeChxtc3BfaDpxTDlSS3BOdW9RdG5kTHRUM1hqeFhB",
     // Facebook post on Max's Page, posted 2026-11-20.
     facebookPost: "https://www.facebook.com/890262937512763/posts/122145148629240802",
-    // Video obhW7LHvgt4 was uploaded PRIVATE on 2026-11-20. Uncomment once
-    // Freddie sets it Public, with uploadDate from the API's publishedAt.
-    // video: { id: "obhW7LHvgt4", uploadDate: "<publishedAt>",
-    //   title: "House Painting in Rodney: Cost, Coastal Weather and Moisture | mh painting",
-    //   description: "Straight answers to what people in Rodney ask before painting." },
+    // Video obhW7LHvgt4, public on Max's channel since 2026-12-06 (YouTube
+    // publishedAt 2026-12-06T02:17:00Z).
+    video: { id: "obhW7LHvgt4", uploadDate: "2026-12-06T02:17:00Z",
+      title: "House Painting in Rodney: Cost, Coastal Weather and Moisture | mh painting",
+      description: "Straight answers to what people in Rodney ask before painting: what a repaint costs (our average exterior repaint is around $15,000, depending on size and prep), how to protect paint on the coast, whether fresh paint can hide moisture (we check with moisture meters and infrared), and how to check a painter." },
   },
   "/roof-painting-auckland/": {
     // localPosts/8399627754623970195, posted 2026-11-20. The roof page embeds
