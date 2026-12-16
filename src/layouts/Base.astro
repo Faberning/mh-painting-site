@@ -179,6 +179,18 @@ const b = BUSINESS.brand;
         nav.site .links { width: 100%; justify-content: space-between; gap: 10px; font-size: 14px; }
       }
     </style>
+    <!-- First-touch attribution for enquiries: where the visit came from (ad keyword, campaign, referrer). -->
+    <script is:inline>
+      (function () {
+        try {
+          if (sessionStorage.getItem('mh_attr')) return;
+          var q = new URLSearchParams(location.search), a = { landing: location.pathname };
+          ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'matchtype'].forEach(function (k) { if (q.get(k)) a[k] = q.get(k).slice(0, 120); });
+          if (document.referrer) { try { var h = new URL(document.referrer).hostname; if (h !== location.hostname) a.ref = h; } catch (e) {} }
+          sessionStorage.setItem('mh_attr', JSON.stringify(a));
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <slot />

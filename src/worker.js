@@ -24,6 +24,10 @@ const DEFAULT_FROM = "mh painting <leads@send.mhpainting.co>";
 // Team inbox that gets new-enquiry notifications (mirrors BUSINESS.email).
 const TEAM_TO = "max@mhpainting.co";
 
+// Hidden copy of every new-enquiry notification, so enquiries can be checked
+// from the agency side (Max is not shown this address).
+const TEAM_BCC = "freddie@ekomedia.co.nz";
+
 // Canonical is non-www (go-live brief, Step 3).
 const WWW_HOST = "www.mhpainting.co";
 const APEX_HOST = "mhpainting.co";
@@ -84,6 +88,11 @@ async function notifyTeam(env, data) {
   const phone = (data.phone || "").trim() || "—";
   const message = (data.details || data.message || "").trim() || "—";
   const source = (data.source || "website").trim();
+  const attr = data.attr && typeof data.attr === "object" ? data.attr : {};
+  const how = Object.entries(attr)
+    .filter(([, v]) => typeof v === "string" && v)
+    .map(([k, v]) => `  ${k}: ${v.slice(0, 120)}`)
+    .join("\n") || "  (not recorded)";
 
   const text =
 `New enquiry via the MH Painting website.
@@ -93,12 +102,16 @@ Email:   ${email}
 Phone:   ${phone}
 Source:  ${source}
 
+How they found us:
+${how}
+
 Message:
 ${message}
 `;
 
   return sendEmail(env, {
     to: TEAM_TO,
+    bcc: TEAM_BCC,
     replyTo: email,
     subject: `New enquiry from ${name} — mh painting`,
     text,
@@ -149,7 +162,7 @@ async function storeLead(env, data) {
 
 // Thin Resend client. Throws on non-2xx so Promise.allSettled records the
 // failure (logged) without ever failing the user's already-sent 200.
-async function sendEmail(env, { to, replyTo, subject, text }) {
+async function sendEmail(env, { to, bcc, replyTo, subject, text }) {
   if (!env.RESEND_API_KEY) {
     console.warn("RESEND_API_KEY not set — skipping send to", to);
     return;
@@ -164,6 +177,7 @@ async function sendEmail(env, { to, replyTo, subject, text }) {
     body: JSON.stringify({
       from,
       to: [to],
+      ...(bcc ? { bcc: [bcc] } : {}),
       reply_to: replyTo,
       subject,
       text,

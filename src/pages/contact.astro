@@ -138,7 +138,8 @@ const desc = "Get a free quote from MH Painting — new builds and repaints acro
         phone: $('f_phone').value.trim(),
         details: $('f_details').value.trim(),
         company_url: $('company_url').value,
-        source: window.__leadSource || 'contact'
+        source: window.__leadSource || 'contact',
+        attr: (function () { try { return JSON.parse(sessionStorage.getItem('mh_attr') || '{}'); } catch (e) { return {}; } })()
       };
       if (!payload.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)) {
         msg.hidden = false; msg.textContent = 'Please add your name and a valid email.'; return;
