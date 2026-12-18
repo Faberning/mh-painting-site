@@ -44,7 +44,8 @@ export const BUSINESS = {
     "Whangaparāoa", "Gulf Harbour", "Stanmore Bay", "Manly",
     "Warkworth", "Rodney",
     "Riverhead", "Kumeu", "Huapai", "Waimauku", "Coatesville", "Helensville",
-    "Waipu", "Mangawhai", "Te Arai", "Muriwai",
+    "Waipu", "Mangawhai", "Te Arai", "Muriwai", "Matakana", "Snells Beach",
+    "Westgate", "Hobsonville",
     "Auckland",
   ],
 
@@ -52,7 +53,7 @@ export const BUSINESS = {
   // Warkworth/Mangawhai, Hibiscus Coast across to West Auckland, a circle
   // round Kumeu, Westgate and Hobsonville, back to the North Shore).
   serviceAreaGroups: [
-    { name: "Rodney", places: "Mangawhai · Warkworth · Waipu · Te Arai" },
+    { name: "Rodney", places: "Mangawhai · Matakana · Warkworth · Snells Beach · Te Arai" },
     { name: "Hibiscus Coast", places: "Orewa · Silverdale · Whangaparāoa · Millwater" },
     { name: "North Shore", places: "Albany · Long Bay · Browns Bay · Takapuna" },
     { name: "North West", places: "Kumeu · Westgate · Hobsonville · Riverhead" },
