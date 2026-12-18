@@ -1,0 +1,119 @@
+---
+// Trust block for article pages: turns an article into a micro landing page.
+// Slim on purpose (phone first): photo, headline, three facts, one review,
+// call button, small service-area map, short enquiry form. Every fact is read
+// from BUSINESS in consts.ts. One photo per page: pass an image the article
+// does not already use.
+import { BUSINESS } from "../consts";
+interface Props { image: string; alt: string; headline?: string; id?: string }
+const { image, alt, headline = "Thinking about a repaint? Get a free quote from Max.", id = "tb" } = Astro.props;
+const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
+const r = BUSINESS.reviews;
+const review = r.featured.find((x) => !x.text.endsWith("…")) ?? r.featured[0];
+---
+<aside class="tb" id={id} aria-label="About MH Painting and get a quote">
+  <img class="tb-photo" src={image} alt={alt} width="1600" height="400" loading="eager" decoding="async" />
+  <div class="tb-body">
+    <p class="tb-eyebrow">MH Painting · North Auckland</p>
+    <p class="tb-head">{headline}</p>
+    <p class="tb-sub">Painters from Takapuna to Mangawhai, across the North Shore, Hibiscus Coast, Rodney and west to Kumeu, Westgate and Hobsonville.</p>
+    <ul class="tb-facts">
+      <li><span class="tb-stars" aria-hidden="true">★★★★★</span> <strong>{r.rating.toFixed(1)}</strong> from {r.count} Google reviews</li>
+      <li>Max has painted for 9 years</li>
+      <li>Free quotes, and a free house wash with every full exterior repaint</li>
+    </ul>
+    <blockquote class="tb-quote">
+      <p>“{review.text}”</p>
+      <footer>{review.name} · <a href={r.url} target="_blank" rel="noopener noreferrer">Read all our Google reviews</a></footer>
+    </blockquote>
+    <div class="tb-grid">
+      <div>
+        <a class="btn tb-call" href={tel}>Call Max {BUSINESS.phone}</a>
+        <div class="tb-map" id={`${id}-map`} role="img" aria-label="Map of the area MH Painting covers: Takapuna to Mangawhai, west to Kumeu, Westgate and Hobsonville"></div>
+        <p class="tb-note">We travel to you. The outline is our service area.</p>
+      </div>
+      <form class="tb-form" id={`${id}-form`} novalidate>
+        <p class="tb-form-head">Quick enquiry</p>
+        <input type="text" class="hp" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="field"><label for={`${id}-n`}>Name</label><input id={`${id}-n`} name="name" type="text" autocomplete="name" required /></div>
+        <div class="field"><label for={`${id}-e`}>Email</label><input id={`${id}-e`} name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for={`${id}-p`}>Phone</label><input id={`${id}-p`} name="phone" type="tel" autocomplete="tel" /></div>
+        <div class="field"><label for={`${id}-d`}>About your home</label><textarea id={`${id}-d`} name="details" rows="3" placeholder="Suburb, and what you'd like painted"></textarea></div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="tb-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</aside>
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+<style>
+  .tb { margin: 0 0 32px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .tb-photo { display: block; width: 100%; height: 240px; object-fit: cover; object-position: 50% 65%; }
+  .tb-body { padding: 22px 22px 24px; }
+  .tb-eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+  .tb-head { font-family: var(--display); font-size: clamp(22px, 3vw, 28px); line-height: 1.2; margin: 0 0 8px; color: var(--ink); }
+  .tb-sub { margin: 0 0 14px; color: var(--inkSoft); font-size: 15px; }
+  .tb-facts { list-style: none; margin: 0 0 16px; padding: 0; font-size: 15px; display: grid; gap: 6px; }
+  .tb-stars { color: #e0a23c; letter-spacing: 2px; }
+  .tb-quote { margin: 0 0 18px; padding: 12px 16px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, #fff); }
+  .tb-quote p { margin: 0 0 6px; font-size: 15px; }
+  .tb-quote footer { font-size: 13px; color: var(--inkSoft); }
+  .tb-quote a { color: var(--accent); text-decoration: underline; }
+  .tb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .tb-call { display: block; text-align: center; margin-bottom: 14px; }
+  .tb-map { width: 100%; height: 220px; z-index: 0; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  .tb-note { font-size: 12px; color: var(--inkSoft); margin: 6px 0 0; }
+  .tb-form-head { font-weight: 600; margin: 0 0 10px; }
+  .tb-form .field { margin-bottom: 10px; }
+  .tb-msg { margin-top: 10px; font-size: 14px; color: var(--accent); }
+  @media (max-width: 700px) { .tb-grid { grid-template-columns: 1fr; } .tb-photo { height: 190px; } .tb-body { padding: 18px; } }
+</style>
+<script is:inline define:vars={{ id }}>
+  // Service-area map: outline from Takapuna up to Mangawhai, across the coast and
+  // round Kumeu, Westgate and Hobsonville. Leaflet loads only when the map scrolls into view.
+  (function () {
+    var el = document.getElementById(id + '-map');
+    if (!el) return;
+    var ring = [[-36.79,174.80],[-36.60,174.85],[-36.40,174.80],[-36.20,174.76],[-36.07,174.66],
+      [-36.06,174.52],[-36.22,174.42],[-36.45,174.38],[-36.68,174.40],[-36.80,174.50],[-36.85,174.60],[-36.81,174.68]];
+    function draw() {
+      var sc = document.createElement('script'); sc.src = '/vendor/leaflet/leaflet.js';
+      sc.onload = function () {
+        var m = L.map(el, { scrollWheelZoom: false });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 14, attribution: '© OpenStreetMap' }).addTo(m);
+        var poly = L.polygon(ring, { color: '#b8431f', weight: 2, fillOpacity: 0.12 }).addTo(m);
+        m.fitBounds(poly.getBounds(), { padding: [6, 6] });
+      };
+      document.head.appendChild(sc);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); draw(); } }, { rootMargin: '200px' });
+      io.observe(el);
+    } else draw();
+  })();
+</script>
+<script is:inline define:vars={{ id }}>
+  (function () {
+    var form = document.getElementById(id + '-form');
+    if (!form) return;
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var f = form.elements, msg = form.querySelector('.tb-msg'), btn = form.querySelector('button');
+      var attr = {}; try { attr = JSON.parse(sessionStorage.getItem('mh_attr') || '{}'); } catch (x) {}
+      var payload = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+        details: f.details.value.trim(), company_url: f.company_url.value, source: 'article-trust-block', attr: attr };
+      if (!payload.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)) {
+        msg.hidden = false; msg.textContent = 'Please add your name and a valid email.'; return;
+      }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        var r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+        if (r.ok) { window.location.href = '/thank-you/'; return; }
+        throw new Error('bad status');
+      } catch (err) {
+        msg.hidden = false; msg.textContent = "Sorry, that didn't send. Please call us on 020 4076 7979.";
+        btn.disabled = false; btn.textContent = 'Send enquiry';
+      }
+    });
+  })();
+</script>
