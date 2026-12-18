@@ -523,8 +523,8 @@ footer .soc img{width:32px;height:32px;display:block}
 .rb{position:relative;background:var(--graphite);color:#fff;overflow:clip;isolation:isolate}
 .rb .rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;z-index:-1}
 .rb .rbw{max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,112px) var(--gut);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,72px);align-items:center}
-.rb .rbn{font-family:var(--f-display);font-weight:800;font-size:clamp(4.5rem,11vw,8.5rem);line-height:.9;letter-spacing:-.04em}
-.rb .rbst{color:#F3C74B;font-size:1.6rem;letter-spacing:.2em;margin-top:8px}
+.rb .rbn{margin-top:.18em;font-family:var(--f-display);font-weight:800;font-size:clamp(3.2rem,7vw,5.5rem);line-height:.9;letter-spacing:-.04em}
+.rb .rbst{color:#F3C74B;font-size:clamp(2.4rem,5.5vw,4.2rem);letter-spacing:.08em;line-height:1}
 .rb .rbc{margin-top:12px;font-family:var(--f-display);font-size:1rem;color:#DCE5E9;max-width:30ch}
 .rb .rbq{font-size:clamp(1.15rem,1.4vw + .9rem,1.6rem);line-height:1.4;border-left:4px solid var(--pool);padding-left:22px}
 .rb .rbq cite{display:block;margin-top:14px;font-family:var(--f-display);font-style:normal;font-size:.9rem;color:#C9D5DA}
