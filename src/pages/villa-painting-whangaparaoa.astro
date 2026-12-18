@@ -4,12 +4,14 @@
 // the street address; the aerial photo is cropped to the house and shows no
 // plate). Freddie confirmed 2026-12-18 that Max painted it.
 //
-// OPEN ITEMS (do not publish until closed):
-//  - Photos are from a sale-listing shoot owned by others (Drive folder
-//    owned by other people). Max/Freddie must confirm permission to use them.
+// Photo permission is SETTLED (Freddie, 2026-12-18): we can use the Tindalls
+// Beach photos. Do not raise it again.
 //  - Scope/products/year come from Freddie (2026-12-18, relaying Max): done
-//    this year, Dulux paints, full exterior and interior with all the prep.
-//    No dates, product names or prep detail beyond that are stated.
+//    this year, Dulux paints, full exterior and interior with all the prep;
+//    a four-week job, western side in very bad condition, epoxy and timber
+//    repairs, heavy sanding. No dates or product names are stated.
+// STILL OPEN with Max: how he contains dust on lead paint; which Dulux primer
+// and topcoat he used here; whether a salt wash is added on coastal boards.
 // Fences: no prices beyond consts.typicalExteriorRepaint with its caveat, no
 // warranty, no superlatives. Lead-paint facts are sourced to WorkSafe.
 //
@@ -21,10 +23,11 @@ import { BUSINESS } from "../consts";
 import RingLinks from "../components/RingLinks.astro";
 import RingVideo from "../components/RingVideo.astro";
 import { VILLA_FAQS } from "../faq";
+import RelatedLinks from "../components/RelatedLinks.astro";
 
 const path = "/villa-painting-whangaparaoa/";
 const pageUrl = `${BUSINESS.url}${path}`;
-const desc = "A Tindalls Beach villa we repainted, what to know about lead paint and prep on an older weatherboard home, and straight answers to what owners ask.";
+const desc = "A Tindalls Beach villa we repainted, plus lead paint, moisture, prep and cost answers for owners of older weatherboard villas. Dulux Accredited.";
 const heroImg = `${BUSINESS.url}/projects/villa-tindalls-beach/hero.jpg`;
 
 const faqSchema = {
@@ -58,7 +61,7 @@ const pageSchema = {
   },
 };
 ---
-<Base title="Villa Painting on the Whangaparāoa Peninsula" description={desc} path={path}>
+<Base title="Villa Painting Whangaparāoa & Hibiscus Coast" description={desc} path={path}>
 
 <section class="track vtrack" id="top" aria-label="Villa painting on the Whangaparāoa Peninsula">
   <div class="stage s-villa">
@@ -95,11 +98,16 @@ const pageSchema = {
 
 <RingVideo path={path} />
 
+<section class="villa-intro" id="the-job"><div class="wrap">
+  <h2 class="pr" data-pr data-hold>What the Tindalls Beach job involved</h2>
+  <p class="lede pr" data-pr>{BUSINESS.tindalls.summary} It was a full exterior and interior repaint in Dulux paints, with all the prep done thoroughly.</p>
+</div></section>
+
 <section class="know-s" id="lead-paint"><div class="wrap">
   <h2 class="pr" data-pr data-hold>What to know before repainting a villa</h2>
   <div class="know">
-    <div class="k1"><h3>Lead paint</h3><p>WorkSafe's guidance is to presume paintwork on a building from before 1980 is lead-based unless records or testing show otherwise. Lead in old paint is not automatically a danger, and WorkSafe says removing it is likely to cause more exposure than leaving it in place. If the old paint is in good condition it can be overcoated. If it is flaking or damaged it has to come off, with dust and debris controlled. <a href="https://www.worksafe.govt.nz/topic-and-industry/hazardous-substances/guidance/substances/managing-lead-based-paint/" rel="noopener" target="_blank">WorkSafe: managing lead-based paint</a>.</p></div>
-    <div class="k2"><h3>Moisture</h3><p>Fresh paint can hide a moisture problem rather than fix it. Before painting an older weatherboard house we check with moisture meters and infrared, so anything wet or damaged is dealt with before it gets coated over.</p></div>
+    <div class="k1"><h3>Lead paint</h3><p>WorkSafe's guidance is to presume paintwork on a building from before 1980 is lead-based unless records or testing show otherwise. Lead in old paint is not automatically a danger, and WorkSafe says removing it is likely to cause more exposure than leaving it in place. If the old paint is in good condition it can be overcoated. If it is flaking or damaged it has to come off, with dust and debris controlled. {BUSINESS.testing} <a href="https://www.worksafe.govt.nz/topic-and-industry/hazardous-substances/guidance/substances/managing-lead-based-paint/" rel="noopener" target="_blank">WorkSafe: managing lead-based paint</a>.</p></div>
+    <div class="k2"><h3>Moisture</h3><p>Fresh paint can hide a moisture problem rather than fix it. Before painting an older weatherboard house we check with {BUSINESS.moistureChecks}. {BUSINESS.moistureResponse}</p></div>
     <div class="k3"><h3>Prep</h3><p>Repainting exteriors starts with proper prep: washed, scraped, sanded, filled and primed, depending on what the surface needs. The right system is then applied for excellent adhesion and a finish that stands up to New Zealand's harsh weather.</p></div>
     <div class="k4"><h3>Colour</h3><p>The same WorkSafe guidance says the top coat over old paintwork should be light in colour to avoid thermal stress on the coats underneath. If you want a dark scheme on an older house, ask what it means for the prep and system before you choose.</p></div>
   </div>
@@ -107,8 +115,8 @@ const pageSchema = {
 </div></section>
 
 <section class="cost"><div class="wrap">
-  <div class="big">{BUSINESS.typicalExteriorRepaint}</div>
-  <div><h2>What a villa repaint costs</h2><p>Max's typical exterior repaint comes to {BUSINESS.typicalExteriorRepaint}, but it varies a lot with the size of the house and how much prep it needs, and a villa with a lot of detail usually has plenty. It is an average, not a quote. We'll look at the house and give you a fixed price. Free house wash with every full exterior repaint, through our partner So Clean.</p></div>
+  <div class="big">{BUSINESS.typicalExteriorRepaint.replace(" plus GST", "")}<small style="display:block;font-size:.28em;letter-spacing:0">plus GST</small></div>
+  <div><h2>What a villa repaint costs</h2><p>Max's typical exterior repaint comes to {BUSINESS.typicalExteriorRepaint}, but it varies a lot with the size of the house and how much prep it needs, and a villa with a lot of detail usually has plenty. It is an average, not a quote. We'll look at the house and give you a fixed price. {BUSINESS.scaffolding} Free house wash with every full exterior repaint, through our partner So Clean.</p></div>
 </div></section>
 
 <section class="acc"><div class="wrap">
@@ -117,6 +125,7 @@ const pageSchema = {
 </div></section>
 
 <RingLinks path={path} />
+<RelatedLinks items={[{"href":"/house-painting-rodney/","label":"House painting in Rodney, Warkworth and Matakana","note":"Cost, coastal weather and whether fresh paint hides moisture."},{"href":"/faq/","label":"Painting FAQ","note":"Cost, what a quote should include, scaffolding, moisture, lead and asbestos."},{"href":"/dulux-accredited-painter-auckland/","label":"How to check a painter: what Dulux Accredited covers","note":"What the accreditation checks and what it does not."},{"href":"/articles/6-signs-to-repaint-your-auckland-home-exterior/","label":"6 signs it's time to repaint your exterior","note":"Chalking, peeling, cracks, mould, rot and how long paint lasts."}]} />
 <section class="faq"><div class="wrap">
   <h2 class="pr" data-pr>Questions villa owners ask.</h2>
   {VILLA_FAQS.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}

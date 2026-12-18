@@ -6,8 +6,10 @@ import Base from "../layouts/Base.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { BUSINESS } from "../consts";
 import { FAQS } from "../faq";
+import RelatedLinks from "../components/RelatedLinks.astro";
+import { ld, webPage } from "../schema";
 
-const desc = "Straight answers on Auckland painting costs, prep, coastal repaint timing and hiring a painter — from MH Painting.";
+const desc = "What an exterior repaint costs, what a quote should include, scaffolding, moisture, lead and asbestos, and where we work. Answers from MH Painting.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -19,11 +21,13 @@ const faqSchema = {
   })),
 };
 ---
-<Base title="FAQ" description={desc} path="/faq">
+<Base title="Auckland Painting FAQ: Cost, Quotes & Prep" description={desc} path="/faq">
   <section class="pagehead"><h1>Painting FAQ</h1><p>Straight answers on cost, prep and timing, from {BUSINESS.owner} at {BUSINESS.name}. We cover {BUSINESS.coverageSummary}.</p></section>
   <section class="faq"><div class="wrap">
     {FAQS.map((f) => (<details open><summary>{f.question}</summary><p>{f.answer}</p></details>))}
   </div></section>
+  <RelatedLinks items={[{"href":"/villa-painting-whangaparaoa/","label":"Villa painting on the Whangaparāoa Peninsula","note":"A repainted Tindalls Beach villa, lead paint, moisture, primer and what a villa repaint costs."},{"href":"/house-painting-rodney/","label":"House painting in Rodney, Warkworth and Matakana","note":"Cost, coastal weather and whether fresh paint hides moisture."},{"href":"/roof-painting-auckland/","label":"Roof painting in Auckland","note":"Long-run steel, corrugated iron, concrete tile and Decramastic."},{"href":"/dulux-accredited-painter-auckland/","label":"How to check a painter: what Dulux Accredited covers","note":"What the accreditation checks and what it does not."},{"href":"/articles/6-signs-to-repaint-your-auckland-home-exterior/","label":"6 signs it's time to repaint your exterior","note":"Chalking, peeling, cracks, mould, rot and how long paint lasts."}]} />
   <CtaBand source="faq" />
+  <script type="application/ld+json" set:html={ld(webPage({ path: "/faq/", name: "Painting FAQ", description: desc, type: "WebPage", crumbs: [{ name: "FAQ", path: "/faq/" }] }))} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </Base>

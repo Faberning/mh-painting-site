@@ -64,8 +64,9 @@ export const BUSINESS = {
   // page). Never .join() `areaServed` into copy: the array drives machine
   // surfaces (schema, suburb chips), this drives human-readable prose, so
   // adding a new suburb to the array doesn't silently mangle a sentence.
-  coverageSummary: "Takapuna to Warkworth, Long Bay to Helensville — the North Shore, Hibiscus Coast, Rodney and north-west Auckland",
-  coverageSummaryShort: "North Auckland — Takapuna to Warkworth",
+  // 2026-12-18 (Freddie): Takapuna to Mangawhai, west to Kumeu, Westgate and Hobsonville.
+  coverageSummary: "Takapuna to Mangawhai: the North Shore, Hibiscus Coast and Rodney, and out west to Kumeu, Westgate and Hobsonville",
+  coverageSummaryShort: "North Auckland, Takapuna to Mangawhai",
 
   // Suburbs that have earned a dedicated page (proof-gated: a real local job
   // + photos). Home-page suburb chips link here; everything else stays a
@@ -80,12 +81,25 @@ export const BUSINESS = {
   // "average is around 15k but depends so much on size and prep"). Always
   // shown with that caveat; never as a quote or a per-m2 rate. Used only on
   // the Rodney page so far.
-  typicalExteriorRepaint: "around $15,000",
+  // 2026-12-18 (Freddie): the figure is EXCLUDING GST, so it is always stated with "plus GST".
+  typicalExteriorRepaint: "around $15,000 plus GST",
 
   // How Max checks for hidden moisture before painting (Freddie, 2026-11-08:
   // "he uses moisture meters and infrared"). Don't upgrade this to a named
   // device or to a building-inspection service.
   moistureChecks: "moisture meters and infrared",
+
+  // Facts confirmed by Freddie 2026-12-18 (relayed from Max). Single source for
+  // the FAQs and the villa page. Nothing here is a price or a guarantee.
+  scaffolding: "Scaffolding is not included in our quote. Max has a trade agreement with a scaffolding company, so it can be arranged for you and priced separately.",
+  testing: "Max can test for lead and asbestos when either is suspected.",
+  moistureResponse: "Readings are taken with a moisture meter. If an inside wall reads high, it is dried with dehumidifiers. If an outside wall reads high, we open it up or wait for sunshine before painting.",
+  // Tindalls Beach villa (Freddie 2026-12-18): scope facts only, no products or dates.
+  tindalls: {
+    weeks: 4,
+    condition: "The western side, which gets the early sun, was in very bad condition. There was a lot of timber repair and some timber replaced, some epoxy repairs, and a lot of sanding, especially on the window and door frames.",
+    summary: "It was a four-week job. The western side, which gets the early sun, was in very bad condition. There was a lot of timber repair and some timber replaced, some epoxy repairs, and a lot of sanding, especially on the window and door frames.",
+  },
 
   // Dulux accreditation hub page — every Dulux badge links here.
   // Accreditation runs to Dec 2026: if it lapses, pull the badge AND this page.
@@ -167,8 +181,10 @@ export const BUSINESS = {
   offer: "Free house wash with every full exterior repaint — through our partner So Clean.",
 
   // --- Entity graph (sameAs) — review write-link is a CTA, not a profile.
-  // Facebook/Instagram intentionally absent — no placeholder links (2026-07-16 brief). ---
+  // Instagram intentionally absent until the account exists (no placeholder links).
+  // Facebook: Max's Page "MH painting limited" (ID 890262937512763), connected 2026-11-09. ---
   sameAs: [
+    "https://www.facebook.com/profile.php?id=890262937512763",
     "https://www.linkedin.com/in/max-hindley-982b633a8/",
     "https://www.youtube.com/channel/UCMg_AeF09TxhXhpOokr91bA",
     // Companies Register entry (company no. 9354055, Kaukapakapa) — ties the site to the registered entity.

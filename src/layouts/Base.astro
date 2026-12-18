@@ -18,7 +18,7 @@ interface Props {
 const { title, description, path = "", noindex = false, conversion } = Astro.props;
 const ads = BUSINESS.googleAds;
 const canonical = `${BUSINESS.url}${path.replace(/\/$/, "")}/`; // trailing slash: see astro.config
-const fullTitle = path === "" ? title : `${title} — ${BUSINESS.name}`;
+const fullTitle = path === "" ? title : `${title} | ${BUSINESS.name}`;
 const hold = noindex || !INDEXING.open; // site-wide hold: see INDEXING in consts.ts
 ---
 <!doctype html>

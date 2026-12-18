@@ -7,11 +7,14 @@ import ArticleTop from "../../components/ArticleTop.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import RingLinks from "../../components/RingLinks.astro";
 import { BUSINESS } from "../../consts";
-// TODO(pubDate): set a real recent publish date before cutover (NOT 2019).
+import RelatedLinks from "../../components/RelatedLinks.astro";
+import { ld, webPage, article } from "../../schema";
+// TODO(pubDate): set a real recent publish date before cutover (NOT 2019), then pass it
+// to article() below as datePublished. Until then the Article node carries no date.
 const path = "/articles/6-signs-to-repaint-your-auckland-home-exterior/";
 const desc = "Auckland's UV, salt air and rain wear exterior paint down fast. Here are 6 clear signs it's time to repaint — and what each one is telling you.";
 ---
-<Base title="6 signs it's time to repaint" description={desc} path="/articles/6-signs-to-repaint-your-auckland-home-exterior">
+<Base title="6 Signs It's Time to Repaint Your Auckland Home" description={desc} path="/articles/6-signs-to-repaint-your-auckland-home-exterior">
   <ArticleTop
     h1="6 signs it's time to repaint your home's exterior"
     intro="Auckland's UV, salt air and rain wear exterior paint down fast. Six clear signs it's time to repaint, and what each one is telling you."
@@ -40,5 +43,8 @@ const desc = "Auckland's UV, salt air and rain wear exterior paint down fast. He
     <p>Spotting these early keeps your home protected and looking sharp, and a timely repaint saves real money down the track. Not sure where your place sits? We're happy to take a look — Max has been painting for {BUSINESS.experienceYears} years, and every full exterior repaint comes with a free house wash through our partner So Clean.</p>
   </div>
   <RingLinks path={path} />
+  <RelatedLinks items={[{"href":"/villa-painting-whangaparaoa/","label":"Villa painting on the Whangaparāoa Peninsula","note":"A repainted Tindalls Beach villa, lead paint, moisture, primer and what a villa repaint costs."},{"href":"/house-painting-rodney/","label":"House painting in Rodney, Warkworth and Matakana","note":"Cost, coastal weather and whether fresh paint hides moisture."},{"href":"/faq/","label":"Painting FAQ","note":"Cost, what a quote should include, scaffolding, moisture, lead and asbestos."},{"href":"/dulux-accredited-painter-auckland/","label":"How to check a painter: what Dulux Accredited covers","note":"What the accreditation checks and what it does not."}]} />
   <CtaBand source="article-6-signs-footer" />
+  <script type="application/ld+json" set:html={ld(webPage({ path, name: "6 signs it's time to repaint your home's exterior", description: desc, crumbs: [{ name: "Articles", path: "/articles/" }, { name: "6 signs it's time to repaint", path }] }))} />
+  <script type="application/ld+json" set:html={ld(article({ path, headline: "6 signs it's time to repaint your home's exterior", description: desc, image: `${BUSINESS.url}/img/p-board-and-batten-warkworth-2.webp`, section: "Repaints" }))} />
 </Base>

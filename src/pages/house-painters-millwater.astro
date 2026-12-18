@@ -19,6 +19,7 @@ import { BUSINESS } from "../consts";
 import RingLinks from "../components/RingLinks.astro";
 import RingVideo from "../components/RingVideo.astro";
 import { MILLWATER_FAQS } from "../faq";
+import RelatedLinks from "../components/RelatedLinks.astro";
 
 const path = "/house-painters-millwater/";
 const pageUrl = `${BUSINESS.url}${path}`;
@@ -74,6 +75,7 @@ const pageSchema = {
     <p class="more">More answers on our <a href="/faq/">painting FAQ</a>.</p>
   </div></section>
   <CtaBand source="millwater-footer" heading="Ready when you are." />
+  <RelatedLinks items={[{"href":"/house-painting-rodney/","label":"House painting in Rodney, Warkworth and Matakana","note":"Cost, coastal weather and whether fresh paint hides moisture."},{"href":"/faq/","label":"Painting FAQ","note":"Cost, what a quote should include, scaffolding, moisture, lead and asbestos."},{"href":"/articles/6-signs-to-repaint-your-auckland-home-exterior/","label":"6 signs it's time to repaint your exterior","note":"Chalking, peeling, cracks, mould, rot and how long paint lasts."},{"href":"/dulux-accredited-painter-auckland/","label":"How to check a painter: what Dulux Accredited covers","note":"What the accreditation checks and what it does not."}]} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 </Base>

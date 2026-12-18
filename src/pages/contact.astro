@@ -2,11 +2,12 @@
 import Base from "../layouts/Base.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import { BUSINESS } from "../consts";
+import { ld, webPage } from "../schema";
 const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
 const r = BUSINESS.reviews;
 const desc = "Get a free quote from MH Painting — new builds and repaints across north Auckland. Call 020 4076 7979 or send a few details.";
 ---
-<Base title="Contact" description={desc} path="/contact">
+<Base title="Free Painting Quote, North Auckland" description={desc} path="/contact">
   <section class="pagehead">
     <h1>Get a quote.</h1>
     <p>We cover {BUSINESS.coverageSummary}. Commercial and residential.</p>
@@ -28,4 +29,5 @@ const desc = "Get a free quote from MH Painting — new builds and repaints acro
     </div>
     <p style="margin-top:1.4em"><a href={r.url} target="_blank" rel="noopener noreferrer">Leave a review on Google →</a></p>
   </div></section>
+  <script type="application/ld+json" set:html={ld(webPage({ path: "/contact/", name: "Contact mh painting", description: desc, type: "ContactPage", crumbs: [{ name: "Contact", path: "/contact/" }] }))} />
 </Base>

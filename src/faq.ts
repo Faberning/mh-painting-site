@@ -12,64 +12,93 @@ export interface Faq {
 
 export const FAQS: Faq[] = [
   {
-    question: "How much does it cost to paint a house in Auckland?",
+    question: "How much does an exterior house repaint cost in Auckland?",
     answer:
-      "Every house is different, so a real number only comes from a proper look. What moves the price most: the size and height of the building, how much prep the surfaces need (flaking paint, bare timber and repairs all add time), whether it's interior, exterior or both, and the paint system the job calls for. We'd rather walk the job, explain what it needs and why, and give you a fixed quote than throw out a per-metre guess that changes on the day.",
+      `Max's typical exterior repaint comes to ${BUSINESS.typicalExteriorRepaint}, but that is an average, not a quote. The price moves with the size and height of the house, how much prep the surfaces need (flaking paint, bare timber and repairs all add time), whether scaffolding is needed, and the paint system the job calls for. We'd rather look at the house, explain what it needs and why, and give you a fixed quote than guess a per-metre rate.`,
   },
   {
     question: "Why do painting quotes vary so much?",
     answer:
-      "Two quotes for the \"same\" job often aren't the same job. The big swings come from prep (a quick scuff-and-coat vs proper sanding, filling and priming), whether scaffolding or access gear is needed, how many coats and what quality of paint is included, and whether tricky detail — cladding profiles, high work, enamel finishes — is priced in or skipped. A cheap quote usually means something's been left out; ask what's included before you compare.",
+      "Two quotes for the \"same\" job often aren't the same job. The big swings come from prep (a quick scuff-and-coat vs proper sanding, filling and priming), whether scaffolding or access gear is needed, how many coats and what quality of paint is included, and whether tricky detail (cladding profiles, high work, enamel finishes) is priced in or skipped. A cheap quote usually means something's been left out; ask what's included before you compare.",
   },
   {
     question: "How often should you repaint on the coast or in salt air?",
     answer:
-      "Coastal Auckland is hard on paint. Salt, wind-driven rain and strong UV break coatings down faster than they would inland, especially on elevations facing the sea. Sheltered walls can go many years; a fully exposed seaward face will always need attention sooner. The honest answer is to watch the paint, not the calendar — chalking, fading and hairline cracking are the early signs it's time.",
+      "Coastal Auckland is hard on paint. Salt, wind-driven rain and strong UV break coatings down faster than they would inland, especially on elevations facing the sea. Sheltered walls can go many years; a fully exposed seaward face will always need attention sooner. The honest answer is to watch the paint, not the calendar: chalking, fading and hairline cracking are the early signs it's time.",
   },
   {
     question: "Does dark paint fail faster in the sun?",
     answer:
-      "Darker colours absorb more heat, which makes cladding expand and contract more and can shorten the life of the finish — a real consideration on sunny, exposed Auckland sites. Some product ranges build in heat-reflective technology specifically so you can use dark colours on exterior cladding without the same heat build-up. Choosing the right product for a dark colour is the difference between it lasting and it failing early.",
+      "Darker colours absorb more heat, which makes cladding expand and contract more and can shorten the life of the finish: a real consideration on sunny, exposed Auckland sites. Some product ranges build in heat-reflective technology specifically so you can use dark colours on exterior cladding without the same heat build-up. Choosing the right product for a dark colour is the difference between it lasting and it failing early.",
   },
   {
     question: "How often do interior walls need repainting?",
     answer:
-      "Interiors are about wear as much as time. High-traffic areas — hallways, kids' rooms, kitchens — mark and scuff and want freshening sooner than a formal lounge. Kitchens, bathrooms and laundries take moisture and cooking grime, so they benefit from washable, higher-sheen finishes that hold up and clean up. If the walls still clean up well and the colour still suits you, there's no rush.",
+      "Interiors are about wear as much as time. High-traffic areas (hallways, kids' rooms, kitchens) mark and scuff and want freshening sooner than a formal lounge. Kitchens, bathrooms and laundries take moisture and cooking grime, so they benefit from washable, higher-sheen finishes that hold up and clean up. If the walls still clean up well and the colour still suits you, there's no rush.",
   },
   {
     question: "What should you look for when hiring a painter in Auckland?",
     answer:
-      "At a minimum: that they're properly insured, that they'll put a clear written quote in front of you showing what's included, and that they can explain the prep and paint system, not just the price. Accreditation is a good signal too — we're a Dulux Accredited Painter and fully insured. Ask to see recent local work, and be wary of any quote that's vague about prep.",
+      "At a minimum: that they're properly insured, that they'll put a clear written quote in front of you showing what's included, and that they can explain the prep and paint system, not just the price. Accreditation is a good signal too: we're a Dulux Accredited Painter and fully insured. Ask to see recent local work, and be wary of any quote that's vague about prep.",
   },
   {
     question: "Should you DIY or get a professional for weatherboards and older homes?",
     answer:
-      "You can DIY, but older homes and weatherboards are where it most often goes wrong. Weatherboard profiles, cladding junctions and older timber need proper prep — and homes built before the 1990s can carry lead-based paint, which needs careful handling. Two-storey and detailed work also brings access and safety into it. If the prep is beyond a weekend, it's usually worth getting it done right once.",
+      "You can DIY, but older homes and weatherboards are where it most often goes wrong. Weatherboard profiles, cladding junctions and older timber need proper prep, and WorkSafe says to treat paintwork on buildings from before 1980 as lead-based unless testing or records show otherwise, and that needs careful handling. Two-storey and detailed work also brings access and safety into it. If the prep is beyond a weekend, it's usually worth getting it done right once.",
   },
   {
     question: "When's the best time of year to paint in Auckland?",
     answer:
-      "Exteriors go best in the drier, warmer stretch — roughly late spring through to early autumn — when surfaces are dry and temperatures sit in the range paint needs to cure properly. Auckland's wet, humid winters aren't ideal for exterior coatings. Interiors can be done year-round. Good painters book out for the good weather, so it pays to line up exterior work early.",
+      "Exteriors go best in the drier, warmer stretch (roughly late spring through to early autumn) when surfaces are dry and temperatures sit in the range paint needs to cure properly. Auckland's wet, humid winters aren't ideal for exterior coatings. Interiors can be done year-round. Good painters book out for the good weather, so it pays to line up exterior work early.",
   },
   {
     question: "How do you prep James Hardie / fibre-cement and rotted timber before painting?",
     answer:
-      "Prep is the job — the paint is the easy part. Fibre-cement (like James Hardie) needs the surface clean, sound and the right primer for the substrate so the topcoat bonds and lasts. Rotted or damaged timber gets cut out and repaired or replaced before anything's painted — coating over rot just hides it for a season. Skipping prep is the number-one reason paint peels early.",
+      "Prep is the job: the paint is the easy part. Fibre-cement (like James Hardie) needs the surface clean, sound and the right primer for the substrate so the topcoat bonds and lasts. Rotted or damaged timber gets cut out and repaired or replaced before anything's painted: coating over rot just hides it for a season. Skipping prep is the number-one reason paint peels early.",
   },
   {
     question: "What paint holds up best in coastal Auckland?",
     answer:
-      "There's no single \"best\" — it's about matching the product to the surface and the exposure. Coastal, sun-hit exteriors want durable, UV- and weather-resistant systems; interiors want the right sheen for the room. We'll talk you through the options for your place and why we'd pick one system over another, rather than defaulting to whatever's on the shelf.",
+      "There's no single \"best\": it's about matching the product to the surface and the exposure. Coastal, sun-hit exteriors want durable, UV- and weather-resistant systems; interiors want the right sheen for the room. We'll talk you through the options for your place and why we'd pick one system over another, rather than defaulting to whatever's on the shelf.",
   },
   {
     question: "Is it worth repainting before selling?",
     answer:
-      "Often, yes — but targeted, not wholesale. A tired exterior or scuffed, dated interior can quietly knock buyer confidence, while fresh, neutral paint photographs well and lifts first impressions. Sometimes a full repaint pays off; sometimes the smart move is a sharp exterior clean-up and touch-ups on the areas buyers actually notice. We'll give you a straight read on where the money's best spent for the sale.",
+      "Often, yes, but targeted, not wholesale. A tired exterior or scuffed, dated interior can quietly knock buyer confidence, while fresh, neutral paint photographs well and lifts first impressions. Sometimes a full repaint pays off; sometimes the smart move is a sharp exterior clean-up and touch-ups on the areas buyers actually notice. We'll give you a straight read on where the money's best spent for the sale.",
   },
   {
     question: "Do you really include a free house wash?",
     answer:
-      "Yes — with every accepted full repaint we include a free house wash through our partner So Clean. A clean surface is also better prep, so it's not just a freebie: it helps the new coating bond and last.",
+      "Yes. With every accepted full repaint we include a free house wash through our partner So Clean. A clean surface is also better prep, so it helps the new coating bond and last.",
+  },
+  {
+    question: "What should a painting quote include?",
+    answer:
+      `Ask for it in writing, and check that it names the prep for each surface (washing, scraping, sanding, filling, priming), the paint system and number of coats, which areas are in and which are out, what happens if rot or damage turns up, whether scaffolding or access gear is included, and whether the price includes GST. Ours is a fixed quote after we have looked at the house. ${BUSINESS.scaffolding}`,
+  },
+  {
+    question: "Is scaffolding included in the quote?",
+    answer: `${BUSINESS.scaffolding} It is worth asking every painter the same question, because it is one of the biggest reasons two quotes for the same house differ.`,
+  },
+  {
+    question: "How do you check for moisture before painting?",
+    answer:
+      `We check with ${BUSINESS.moistureChecks} before we paint, because a new coat can hide damp timber for a while and then fail from underneath. ${BUSINESS.moistureResponse}`,
+  },
+  {
+    question: "Can you test for lead paint and asbestos?",
+    answer:
+      `${BUSINESS.testing} WorkSafe says to treat paintwork on buildings from before 1980 as lead-based unless testing or records show otherwise, and that homes built before 2000 may contain asbestos, for example in some cladding and eaves linings. Sanding and water blasting can release asbestos fibres, so it needs checking before work starts. If you think a material may be asbestos, leave it alone until it has been tested.`,
+  },
+  {
+    question: "Do you paint interiors as well as exteriors?",
+    answer:
+      "Yes. We repaint interiors and paint new build interiors. On a repaint we assess the condition first, then choose the preparation and system for good adhesion and finish, and we keep the house tidy while we work. Interiors can be painted year-round.",
+  },
+  {
+    question: "Which areas do you paint in?",
+    answer:
+      `We cover ${BUSINESS.coverageSummary}. That includes Takapuna, Albany and Browns Bay on the North Shore, Whangaparāoa, Orewa and Millwater on the Hibiscus Coast, Warkworth, Matakana, Snells Beach and Mangawhai in Rodney, and Kumeu, Westgate, Hobsonville and Riverhead in the north west.`,
   },
 ];
 
@@ -81,22 +110,27 @@ export const ROOF_FAQS: Faq[] = [
   {
     question: "Is roof painting worth it?",
     answer:
-      "If the roof's structurally sound, yes — a quality coat protects it and extends its life for a fraction of a re-roof. If the substrate's failing, no — and a straight painter will tell you that rather than sell you a coat that won't hold.",
+      "If the roof's structurally sound, yes: a quality coat protects it and extends its life for a fraction of a re-roof. If the substrate's failing, no, and a straight painter will tell you that rather than sell you a coat that won't hold.",
   },
   {
     question: "Will roof painting fix a leak?",
     answer:
-      "No. It's a protective coat, not a repair — it won't fix failed flashings or an existing structural leak. Those get sorted first; painting over a leak only hides it.",
+      "No. It's a protective coat, not a repair: it won't fix failed flashings or an existing structural leak. Those get sorted first; painting over a leak only hides it.",
   },
   {
     question: "How often should a house roof be painted?",
     answer:
-      "There's no fixed number — it's about condition. Chalking, fading, moss and the first surface rust are the signs the coat is giving up. Recoat a sound roof at that point and you avoid slipping into repair territory.",
+      "There's no fixed number: it's about condition. Chalking, fading, moss and the first surface rust are the signs the coat is giving up. Recoat a sound roof at that point and you avoid slipping into repair territory.",
+  },
+  {
+    question: "What affects the cost of painting a roof?",
+    answer:
+      "The size of the roof, how steep and high it is, what it is made of (long-run steel, corrugated iron, concrete tile or Decramastic) and what condition it is in all move the price. Safety gear matters too: on the hillside villa in our roof video we covered the solar panels and put edge protection all the way round. We look at the roof and give you a fixed quote.",
   },
   {
     question: "Does painting the roof help when selling?",
     answer:
-      "Often — a clean, freshly coated roof lifts the look of the whole house and reads as well-kept, both in listing photos and from the street.",
+      "Often: a clean, freshly coated roof lifts the look of the whole house and reads as well-kept, both in listing photos and from the street.",
   },
 ];
 
@@ -190,6 +224,11 @@ export const RODNEY_FAQS: Faq[] = [
       `Yes. A new coat can make damp or rotting timber look fine for a while, and it will fail again from underneath. That's why we check before we paint, using ${BUSINESS.moistureChecks}. If the readings say there's moisture in the cladding, the cause gets sorted and any rotted timber gets cut out and repaired before anything is painted. If you're buying a recently painted house, the paint tells you nothing about what's under it, so get the house properly inspected.`,
   },
   {
+    question: "Do you paint in Warkworth, Matakana and Snells Beach?",
+    answer:
+      "Yes. We work across Rodney, including Warkworth, Matakana and Snells Beach, and up the coast to Mangawhai, as well as the Hibiscus Coast to the south. The Warkworth board and batten new build on this page is one of our jobs.",
+  },
+  {
     question: "How do I check a painter is reliable before I hire them?",
     answer:
       "Ask for a written quote that shows what's included, especially the prep and the paint system, not just a total. Check they carry public liability insurance: as a Dulux Accredited Painter we have to hold at least $2 million of cover and current company registration, and both are monitored independently. Ask to see recent work near you, and ask what they'll do if they find damage once they start. Be wary of any quote that's vague about prep.",
@@ -200,9 +239,12 @@ export const RODNEY_FAQS: Faq[] = [
 // for villa painting in Auckland (Nimble search of competitor pages and
 // their FAQ schema, 2026-12-18; NOT an incognito AI Overview). Lead-paint
 // answers are sourced to WorkSafe's "Guidelines for the management of
-// lead-based paint" (worksafe.govt.nz). Nothing here says what product,
-// prep or dates were used on the Tindalls Beach house: Max has not given
-// those yet. Scoped FAQPage schema on /villa-painting-whangaparaoa only.
+// lead-based paint" and "Asbestos in the home" (worksafe.govt.nz), BRANZ
+// BU633 (waterblasting, annual wash) and Dulux's published product pages
+// (checked 2026-12-18). The Tindalls Beach scope (four weeks, epoxy and
+// timber repairs, heavy sanding) is Freddie's, relayed from Max. Nothing
+// here says which Dulux primer or topcoat Max used: he has not confirmed it,
+// so the primer answer quotes Dulux's guidance, not our system. Scoped FAQPage schema on /villa-painting-whangaparaoa only.
 export const VILLA_FAQS: Faq[] = [
   {
     question: "Does my villa have lead paint?",
@@ -222,12 +264,37 @@ export const VILLA_FAQS: Faq[] = [
   {
     question: "How much does it cost to repaint a villa exterior?",
     answer:
-      "It depends a great deal on the size of the house and how much prep it needs. Max says a typical exterior repaint comes to around $15,000, but that's an average, not a quote: a large villa with a lot of fretwork, or one that needs a lot of prep, will cost more. We'll come and look at the house and give you a fixed quote.",
+      `It depends a great deal on the size of the house and how much prep it needs. Max says a typical exterior repaint comes to ${BUSINESS.typicalExteriorRepaint}, but that is an average, not a quote: a large villa with a lot of fretwork, or one that needs a lot of prep, will cost more. ${BUSINESS.scaffolding} We'll look at the house and give you a fixed quote.`,
   },
   {
     question: "How do you check an old weatherboard villa for moisture before painting?",
     answer:
-      "We check with moisture meters and infrared before painting, because fresh paint can hide a moisture problem rather than fix it. If a board is wet or damaged, that needs sorting before it gets coated. Ask any painter you're considering how they check, and what they'll do if they find something.",
+      `We check with ${BUSINESS.moistureChecks} before painting, because fresh paint can hide a moisture problem rather than fix it. ${BUSINESS.moistureResponse} Ask any painter you're considering how they check, and what they'll do if they find something.`,
+  },
+  {
+    question: "How long does a villa repaint take?",
+    answer:
+      `It depends on the size of the house and what the prep turns up. The Tindalls Beach villa on this page took ${BUSINESS.tindalls.weeks} weeks. ${BUSINESS.tindalls.condition} Every house is different, so we give you a realistic timeframe at the quote.`,
+  },
+  {
+    question: "Can you test an old villa for lead and asbestos?",
+    answer:
+      `${BUSINESS.testing} WorkSafe says homes built before 2000 may contain asbestos, and that sanding and water blasting can release the fibres, so it needs checking before work starts. If you think a material may be asbestos, leave it alone until it has been tested.`,
+  },
+  {
+    question: "What primer goes on bare timber on an old villa?",
+    answer:
+      "Dulux's own guidance is the place to start. Its 1Step Prep Water Based Primer, Sealer and Undercoat lists timber as a surface: sand it, fill nail holes with a flexible wood filler, then apply one coat by brush or roller (Dulux does not recommend spraying it onto timber). On an exterior the topcoat has to go on within a week. For very dark, tannin-rich timber Dulux says to use its 1Step Oil-Based Primer, Sealer and Undercoat instead. Which system suits your house depends on the timber and the old paint, so ask any painter to name the primer and topcoat in the quote.",
+  },
+  {
+    question: "How should an old weatherboard villa be washed before painting?",
+    answer:
+      "BRANZ says waterblasting must not be used on weatherboards, because the pressure can drive water through the gaps between boards and around window sashes, and it lists water blasting as a method not to use on lead-based paint. For the wash itself, Dulux Prep Wash is mixed one to one with water, put on with a broom, brush or garden sprayer, left for about 10 minutes without letting it dry, then scrubbed and rinsed. Dulux says to keep the product and washings out of stormwater. It gives no pressure figure, so ask whoever washes your house how they will do it on old boards.",
+  },
+  {
+    question: "How often does a coastal villa need repainting?",
+    answer:
+      "Watch the paint, not the calendar. Our rule of thumb in the 6 signs article is that even good paint generally lasts 7 to 10 years in New Zealand, and less on exposed coastal sites, so a seaward face on the Whangaparāoa Peninsula will want attention sooner than a sheltered one. BRANZ recommends an annual wash to remove dirt, salt spray, moss and mildew, which also keeps small problems easy to see. Chalking, hairline cracks and flaking are the cue to book.",
   },
   {
     question: "How do I choose a painter for a character home?",

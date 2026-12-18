@@ -6,10 +6,11 @@ import Base from "../layouts/Base.astro";
 import CtaBand from "../components/CtaBand.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import { BUSINESS } from "../consts";
+import { ld, webPage } from "../schema";
 
 const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
 const r = BUSINESS.reviews;
-const desc = "Painters and plasterers across north Auckland — new builds, repaints and renovations, done properly. Fully insured, Dulux Accredited.";
+const desc = "Exterior and interior painters and plasterers across north Auckland, North Shore to Warkworth. New builds and repaints. Dulux Accredited, fully insured.";
 
 // One panel per service in consts.ts (the copy is single-sourced there).
 const panels = [
@@ -44,7 +45,7 @@ const cols = ["#1796A6", "#C9421A", "#3E7FB5", "#5E9A6B", "#B8861B", "#44535B"];
         <svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 2 V24" /><path d="M3 17 L11 25 L19 17" /></svg></div>
       <div class="copy">
         <h1 class="rv" style="--t:.76">Prepped properly. Finished to last.</h1>
-        <p class="rv" style="--t:.84">Painters and plasterers for new builds, repaints and renovations across north Auckland.</p>
+        <p class="rv" style="--t:.84">Exterior and interior painters and plasterers for new builds, repaints and renovations across north Auckland, from the North Shore to Warkworth and out west to Kumeu.</p>
         <div class="row rv" style="--t:.9">
           <a class="btn" href="#scope">Get a free quote</a>
           <a class="tel" href={tel}>{BUSINESS.phone}</a>
@@ -144,7 +145,7 @@ const cols = ["#1796A6", "#C9421A", "#3E7FB5", "#5E9A6B", "#B8861B", "#44535B"];
       <a class="acard" href="/villa-painting-whangaparaoa/"><div class="ai"><img src="/img/t-vaerial.webp" alt="" loading="lazy" /><em>Villa guide</em></div><div class="ab"><h3>Villa painting on the Whangaparāoa Peninsula</h3><p>A Tindalls Beach villa we repainted, what to know about lead paint and prep, and straight answers to what villa owners ask.</p></div></a>
       <a class="acard" href="/house-painting-rodney/"><div class="ai"><img src="/img/t-warkworth2.webp" alt="" loading="lazy" /><em>Area guide</em></div><div class="ab"><h3>House painting in Rodney: cost, coastal weather and moisture</h3><p>What a repaint costs, how to protect paint on the coast, and whether fresh paint can hide moisture.</p></div></a>
     </div>
-    <p style="margin-top:1.4em"><a class="btn dk" href="/articles/">All articles</a></p>
+    <p style="margin-top:1.4em"><a class="btn dk" href="/articles/">All articles</a> <a class="btn dk" href="/faq/">Painting FAQ</a></p>
   </div></section>
 
   <!-- SCOPER + FORM -->
@@ -165,7 +166,7 @@ const cols = ["#1796A6", "#C9421A", "#3E7FB5", "#5E9A6B", "#B8861B", "#44535B"];
   <section class="area" id="area">
     <div class="coast" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="sub2 sub pr" data-pr>Takapuna to Warkworth, Long Bay to Helensville. The North Shore, Hibiscus Coast, Rodney and north-west Auckland, and we travel for quality coastal work.</p>
+      <p class="sub2 sub pr" data-pr>{BUSINESS.coverageSummary}. We also travel for quality coastal work.</p>
       <div class="sb" id="sb">
         {suburbs.map((n, i) => (
           BUSINESS.areaPages[n]
@@ -177,4 +178,5 @@ const cols = ["#1796A6", "#C9421A", "#3E7FB5", "#5E9A6B", "#B8861B", "#44535B"];
   </section>
 
   <CtaBand source="home-footer" form={false} heading="Ready when you are." />
+  <script type="application/ld+json" set:html={ld(webPage({ path: "/", name: BUSINESS.seoTitle, description: desc, mentions: ["North Shore", "Hibiscus Coast", "Rodney", "Whangaparāoa", "Warkworth", "Matakana", "Kumeu", "Westgate", "Hobsonville"] }))} />
 </Base>

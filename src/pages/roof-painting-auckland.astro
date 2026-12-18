@@ -11,13 +11,16 @@ import CtaBand from "../components/CtaBand.astro";
 import RingVideo from "../components/RingVideo.astro";
 import { BUSINESS } from "../consts";
 import { ROOF_FAQS } from "../faq";
+import RelatedLinks from "../components/RelatedLinks.astro";
+import { webPage } from "../schema";
 import RingLinks from "../components/RingLinks.astro";
 
 const { youtubeId, title: videoTitle, description: videoDescription, uploadDate } = BUSINESS.roofVideo;
 const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`;
 
 const path = "/roof-painting-auckland/";
-const desc = "Roof painting across north Auckland — long-run steel, corrugated iron, concrete tile and Decramastic. Dulux Accredited, fully insured.";
+const desc = "Roof painting across north Auckland for long-run steel, corrugated iron, concrete tile and Decramastic roofs. Dulux Accredited, fully insured.";
+const pageSchema = webPage({ path, name: "Roof painting in north Auckland", description: desc, crumbs: [{ name: "Roof painting", path }] });
 
 const videoSchema = {
   "@context": "https://schema.org",
@@ -62,7 +65,7 @@ const serviceSchema = {
   areaServed: BUSINESS.areaServed.map((a) => ({ "@type": "Place", name: a })),
 };
 ---
-<Base title="Roof Painting, North Auckland" description={desc} path="/roof-painting-auckland">
+<Base title="Roof Painting Auckland: Steel, Tile, Decramastic" description={desc} path="/roof-painting-auckland">
   <ArticleTop
     h1={'Roof painting across north Auckland: protect it, extend it, lift the whole house.'}
     intro={"A tired roof drags down the whole house, and in coastal Auckland, salt and UV are hard on it. Done properly, a roof coat protects the surface, sharpens the look, and buys you years before you'd need to think about replacing it. Here's how we approach it, and honest answers to what people usually ask."}
@@ -79,6 +82,8 @@ const serviceSchema = {
     <p class="more">More answers on our <a href="/faq/">painting FAQ</a>.</p>
   </div></section>
   <CtaBand source="roof-footer" heading="Thinking about your roof?" />
+  <RelatedLinks items={[{"href":"/villa-painting-whangaparaoa/","label":"Villa painting on the Whangaparāoa Peninsula","note":"A repainted Tindalls Beach villa, lead paint, moisture, primer and what a villa repaint costs."},{"href":"/faq/","label":"Painting FAQ","note":"Cost, what a quote should include, scaffolding, moisture, lead and asbestos."},{"href":"/dulux-accredited-painter-auckland/","label":"How to check a painter: what Dulux Accredited covers","note":"What the accreditation checks and what it does not."},{"href":"/articles/6-signs-to-repaint-your-auckland-home-exterior/","label":"6 signs it's time to repaint your exterior","note":"Chalking, peeling, cracks, mould, rot and how long paint lasts."}]} />
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />

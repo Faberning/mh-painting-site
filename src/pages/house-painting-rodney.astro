@@ -17,6 +17,7 @@ import RingLinks from "../components/RingLinks.astro";
 import RingVideo from "../components/RingVideo.astro";
 import { RODNEY_FAQS } from "../faq";
 import { PROJECTS } from "../projects";
+import RelatedLinks from "../components/RelatedLinks.astro";
 
 const path = "/house-painting-rodney/";
 const pageUrl = `${BUSINESS.url}${path}`;
@@ -57,10 +58,10 @@ const pageSchema = {
   },
 };
 ---
-<Base title="House Painting in Rodney: Costs & Questions" description={desc} path={path}>
+<Base title="House Painters Rodney, Warkworth & Matakana" description={desc} path={path}>
   <ArticleTop
     h1={'House painting in Rodney: straight answers before you book.'}
-    intro={"These are the questions people in Rodney ask most before they paint: what it costs, how to make paint last on the coast, whether fresh paint is hiding a problem, and how to tell a reliable painter from the rest. We're Dulux Accredited painters working across Rodney and the Hibiscus Coast, and these are our answers."}
+    intro={"These are the questions people in Rodney ask most before they paint: what it costs, how to make paint last on the coast, whether fresh paint is hiding a problem, and how to tell a reliable painter from the rest. We're Dulux Accredited painters working across Rodney, including Warkworth, Matakana and Snells Beach, and the Hibiscus Coast, and these are our answers."}
     pic="/img/t-warkworth.webp" picAlt={'Black board and batten new build in Warkworth'}
     trustImage="/img/p-langs-beach-new-build-3.webp" trustAlt={'Langs Beach house on stilts among trees'}
     source="rodney" eyebrow="Rodney" picW={1400} picH={933} />
@@ -72,6 +73,7 @@ const pageSchema = {
     <p class="more">More answers on our <a href="/faq/">painting FAQ</a>.</p>
   </div></section>
   <CtaBand source="rodney-footer" heading="Ready when you are." />
+  <RelatedLinks items={[{"href":"/villa-painting-whangaparaoa/","label":"Villa painting on the Whangaparāoa Peninsula","note":"A repainted Tindalls Beach villa, lead paint, moisture, primer and what a villa repaint costs."},{"href":"/faq/","label":"Painting FAQ","note":"Cost, what a quote should include, scaffolding, moisture, lead and asbestos."},{"href":"/house-painters-millwater/","label":"House painters in Millwater","note":"What we found under the paint on a Pioneer Rise repaint."},{"href":"/dulux-accredited-painter-auckland/","label":"How to check a painter: what Dulux Accredited covers","note":"What the accreditation checks and what it does not."}]} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 </Base>
