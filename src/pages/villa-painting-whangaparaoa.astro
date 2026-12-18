@@ -1,0 +1,179 @@
+---
+// villa-painting-whangaparaoa.astro — villa geo lever page (2026-12-18).
+// Proof: a villa repainted by Max at Tindalls Beach (suburb only — never
+// the street address; the aerial photo is cropped to the house and shows no
+// plate). Freddie confirmed 2026-12-18 that Max painted it.
+//
+// OPEN ITEMS (do not publish until closed):
+//  - Photos are from a sale-listing shoot owned by others (Drive folder
+//    owned by other people). Max/Freddie must confirm permission to use them.
+//  - Max hasn't said what scope, products, prep or dates apply to this house,
+//    so none are stated. Only what the photos show (colours, fretwork,
+//    glass-balustrade deck) is described.
+// Fences: no prices beyond consts.typicalExteriorRepaint with its caveat, no
+// warranty, no superlatives. Lead-paint facts are sourced to WorkSafe.
+//
+// Video/posts: RingVideo / RingLinks render from src/ring.ts once live.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { BUSINESS } from "../consts";
+import RingLinks from "../components/RingLinks.astro";
+import RingVideo from "../components/RingVideo.astro";
+import { VILLA_FAQS } from "../faq";
+
+const path = "/villa-painting-whangaparaoa/";
+const pageUrl = `${BUSINESS.url}${path}`;
+const desc = "A Tindalls Beach villa we repainted, what to know about lead paint and prep on an older weatherboard home, and straight answers to what owners ask.";
+const heroImg = `${BUSINESS.url}/projects/villa-tindalls-beach/hero.jpg`;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: VILLA_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: "Villa painting on the Whangaparāoa Peninsula",
+  description: desc,
+  primaryImageOfPage: { "@type": "ImageObject", url: heroImg, width: 1600, height: 1067 },
+  about: { "@id": `${BUSINESS.url}/#business` },
+  mentions: ["Whangaparāoa", "Gulf Harbour", "Stanmore Bay", "Manly", "Hibiscus Coast"]
+    .filter((p) => (BUSINESS.areaServed as readonly string[]).includes(p))
+    .map((p) => ({ "@type": "Place", name: p })),
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${BUSINESS.url}/` },
+      { "@type": "ListItem", position: 2, name: "Villa painting on the Whangaparāoa Peninsula", item: pageUrl },
+    ],
+  },
+};
+---
+<Base title="Villa Painting on the Whangaparāoa Peninsula" description={desc} path={path}>
+  <Nav />
+  <main>
+    <section class="wrap sub-hero">
+      <p class="eyebrow">Tindalls Beach · Whangaparāoa Peninsula</p>
+      <h1>Villa painting on the Whangaparāoa Peninsula.</h1>
+      <p class="lead">We repainted this villa at Tindalls Beach: pale blue weatherboards, white fretwork and joinery, and a charcoal roof and gutters. Here is the finished house, what to know before repainting an older weatherboard home, and straight answers to what villa owners ask.</p>
+      <figure class="hero-fig">
+        <img src="/projects/villa-tindalls-beach/hero.jpg" alt="Pale blue weatherboard villa at Tindalls Beach after a repaint, with white verandah fretwork, charcoal gutters and roof, and a timber deck at sunset" width="1600" height="1067" fetchpriority="high" decoding="async" />
+      </figure>
+      <div class="cta-row">
+        <a class="btn" href="/contact/">Get a free quote</a>
+        <a class="btn ghost" href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`}>{BUSINESS.phone}</a>
+      </div>
+      <p class="trust-line">Dulux Accredited · Fully insured · ★ {BUSINESS.reviews.rating.toFixed(1)} on Google from {BUSINESS.reviews.count} reviews</p>
+    </section>
+
+    <section class="wrap prose sub-body">
+      <div class="sub-block">
+        <h2><span class="h2-stroke">The Tindalls Beach villa<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path class="draw" d="M2 6 C 60 2, 120 9, 198 4" /></svg></span></h2>
+        <p>This is a bay-front villa on the Whangaparāoa Peninsula, on the sea side of the Hibiscus Coast. The finished paintwork is a pale blue on the weatherboards, a crisp white on the verandah fretwork, windows and trim, and charcoal on the roof and gutters. Inside, the living room is a deep teal against white ceilings and trim.</p>
+        <p>Villas are won or lost on the detail: fretwork, brackets, sash windows and the lines where the colours meet. That is where careful prep and a steady hand show, and it is why we look at an older home before we quote it.</p>
+        <div class="job-photos">
+          <figure>
+            <img src="/projects/villa-tindalls-beach/bench.jpg" alt="Side verandah of the Tindalls Beach villa, pale blue weatherboards with white fretwork and sash windows beside a timber deck" width="1600" height="1067" loading="lazy" decoding="async" />
+          </figure>
+          <figure>
+            <img src="/projects/villa-tindalls-beach/living.jpg" alt="Villa living room painted deep teal with white ceiling and trim, with French doors opening to the deck and the sea beyond" width="1600" height="1067" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="wide">
+            <img src="/projects/villa-tindalls-beach/aerial.jpg" alt="Aerial view of the repainted blue villa at Tindalls Beach with the Hauraki Gulf behind it at sunset" width="1600" height="1066" loading="lazy" decoding="async" />
+          </figure>
+          <p class="photo-note">The finished job. Photos are of the completed house only.</p>
+        </div>
+      </div>
+
+      <RingVideo path={path} />
+
+      <div class="sub-block" id="lead-paint">
+        <h2>What to know before repainting a villa</h2>
+        <p><strong>Lead paint.</strong> WorkSafe's guidance is to presume paintwork on a building from before 1980 is lead-based unless records or testing show otherwise. Lead in old paint is not automatically a danger, and WorkSafe says removing it is likely to cause more exposure than leaving it in place. If the old paint is in good condition it can be overcoated. If it is flaking or damaged it has to come off, with dust and debris controlled. <a href="https://www.worksafe.govt.nz/topic-and-industry/hazardous-substances/guidance/substances/managing-lead-based-paint/" rel="noopener" target="_blank">WorkSafe: managing lead-based paint</a>.</p>
+        <p><strong>Moisture.</strong> Fresh paint can hide a moisture problem rather than fix it. Before painting an older weatherboard house we check with {BUSINESS.moistureChecks}, so anything wet or damaged is dealt with before it gets coated over.</p>
+        <p><strong>Prep.</strong> {BUSINESS.services.find((s) => s.title === "Repaint exteriors")?.blurb}</p>
+        <p><strong>Colour.</strong> The same WorkSafe guidance says the top coat over old paintwork should be light in colour to avoid thermal stress on the coats underneath. If you want a dark scheme on an older house, ask what it means for the prep and system before you choose.</p>
+        <p class="note">Every house is different. These are the questions we'd work through with you at a quote, not a promise about any particular house.</p>
+      </div>
+
+      <div class="sub-block">
+        <h2>What a villa repaint costs</h2>
+        <p>Max's typical exterior repaint comes to {BUSINESS.typicalExteriorRepaint}, but it varies a lot with the size of the house and how much prep it needs, and a villa with a lot of detail usually has plenty. It is an average, not a quote. We'll look at the house and give you a fixed price. {BUSINESS.offer}</p>
+      </div>
+
+      <div class="sub-block">
+        <h2>Why accreditation matters on a character home</h2>
+        <p>We're a Dulux Accredited Painter: Dulux requires its accredited painters to hold current company registration and at least $2 million of public liability cover, and those are monitored independently. It doesn't replace asking what prep is in your quote, but it means the basics have been checked. <a href={BUSINESS.duluxPage}>What Dulux Accredited means, in detail</a>.</p>
+      </div>
+
+      <RingLinks path={path} />
+
+      <div class="cta-row">
+        <a class="btn" href="/contact/">Get a free quote</a>
+        <a class="btn ghost" href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`}>{BUSINESS.phone}</a>
+      </div>
+    </section>
+
+    <section class="wrap sub-faq">
+      <p class="eyebrow">Villa painting FAQ</p>
+      <h2>Questions villa owners ask.</h2>
+      <div class="faq-list">
+        {VILLA_FAQS.map((f) => (
+          <div class="faq-item">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+      <p class="more">More answers on our <a href="/faq/">painting FAQ</a>, including cost and the best time of year to paint.</p>
+    </section>
+  </main>
+  <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <style>
+    .sub-hero { padding-top: 8vh; max-width: 900px; }
+    .sub-hero h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 18px; }
+    .sub-hero .lead { margin-bottom: 24px; }
+    .hero-fig { margin: 0 0 24px; }
+    .hero-fig img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); }
+    .trust-line { margin-top: 16px; font-size: 14px; color: var(--inkSoft); }
+
+    .sub-body { margin-top: 4vh; }
+    .sub-block { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .sub-block:first-child { padding-top: 0; }
+    .sub-block h2 { font-size: clamp(20px, 2.4vw, 26px); margin-bottom: 10px; }
+    .sub-block p, .sub-block li { color: var(--inkSoft); max-width: 72ch; }
+    .sub-block p + p { margin-top: 12px; }
+    .sub-block a { color: var(--accentDeep); }
+    .sub-block .note { font-size: 14px; font-style: italic; }
+    .h2-stroke { position: relative; display: inline-block; }
+    .h2-stroke svg { position: absolute; left: 0; bottom: -4px; width: 100%; height: 8px; overflow: visible; }
+    .h2-stroke path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+
+    .sub-faq { margin-top: 2vh; max-width: 720px; }
+    .sub-faq > h2 { font-size: clamp(24px, 3.2vw, 34px); margin-bottom: 18px; }
+    .sub-faq .faq-list { margin-top: 8px; }
+    .sub-faq .faq-item { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .sub-faq .faq-item:first-child { padding-top: 0; }
+    .sub-faq .faq-item h3 { font-size: 18px; margin-bottom: 8px; }
+    .sub-faq .faq-item p { font-size: 15px; color: var(--inkSoft); max-width: 68ch; }
+    .sub-faq .more { margin-top: 18px; font-size: 15px; color: var(--inkSoft); }
+    .sub-faq .more a { color: var(--accentDeep); }
+    .job-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .job-photos figure { margin: 0; }
+    .job-photos .wide { grid-column: 1 / -1; }
+    .job-photos img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+    .job-photos .photo-note { grid-column: 1 / -1; font-size: 14px; }
+    @media (max-width: 640px) { .job-photos { grid-template-columns: 1fr; } }
+  </style>
+</Base>

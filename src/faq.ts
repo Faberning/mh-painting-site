@@ -195,3 +195,43 @@ export const RODNEY_FAQS: Faq[] = [
       "Ask for a written quote that shows what's included, especially the prep and the paint system, not just a total. Check they carry public liability insurance: as a Dulux Accredited Painter we have to hold at least $2 million of cover and current company registration, and both are monitored independently. Ask to see recent work near you, and ask what they'll do if they find damage once they start. Be wary of any quote that's vague about prep.",
   },
 ];
+
+// Villa Q&As (2026-12-18 geo lever). Question set from live Google results
+// for villa painting in Auckland (Nimble search of competitor pages and
+// their FAQ schema, 2026-12-18; NOT an incognito AI Overview). Lead-paint
+// answers are sourced to WorkSafe's "Guidelines for the management of
+// lead-based paint" (worksafe.govt.nz). Nothing here says what product,
+// prep or dates were used on the Tindalls Beach house: Max has not given
+// those yet. Scoped FAQPage schema on /villa-painting-whangaparaoa only.
+export const VILLA_FAQS: Faq[] = [
+  {
+    question: "Does my villa have lead paint?",
+    answer:
+      "Assume it might. WorkSafe's guidance says to treat paintwork on pre-1980 buildings as lead-based unless records or testing show otherwise, and building.govt.nz says older houses are likely to have it, particularly on timber joinery and weatherboards. It doesn't have to be in the top coat: repainting covers earlier layers, so lead can sit underneath a modern finish. If you're not sure, tell the painter before they quote so the prep can be planned properly.",
+  },
+  {
+    question: "Do you have to strip lead paint off a villa before repainting?",
+    answer:
+      "Not always. WorkSafe says lead paint in a house isn't necessarily a danger to health, and that removing it is likely to cause more exposure than leaving it in place. If the old paint is in good condition, the guidance is to overcoat it. If it's flaking or damaged, it needs to come off and be redone. Either way the prep, scraping and sanding, has to be done with dust and debris controlled, and children and pets kept away from the work area.",
+  },
+  {
+    question: "Can a villa be painted a darker colour?",
+    answer:
+      "It's worth asking before you commit. WorkSafe's guidance on overcoating old paintwork says the new top coat should be light in colour to prevent undue thermal stress on the coats underneath. That is about overcoating older paint, not a ban on dark colours. If you want a dark scheme, ask the painter what it means for your house's prep and coating system before you choose.",
+  },
+  {
+    question: "How much does it cost to repaint a villa exterior?",
+    answer:
+      "It depends a great deal on the size of the house and how much prep it needs. Max says a typical exterior repaint comes to around $15,000, but that's an average, not a quote: a large villa with a lot of fretwork, or one that needs a lot of prep, will cost more. We'll come and look at the house and give you a fixed quote.",
+  },
+  {
+    question: "How do you check an old weatherboard villa for moisture before painting?",
+    answer:
+      "We check with moisture meters and infrared before painting, because fresh paint can hide a moisture problem rather than fix it. If a board is wet or damaged, that needs sorting before it gets coated. Ask any painter you're considering how they check, and what they'll do if they find something.",
+  },
+  {
+    question: "How do I choose a painter for a character home?",
+    answer:
+      "Ask what the prep is, in writing, for your house. Ask to see a finished villa or character home, and check Google reviews. We're a Dulux Accredited Painter, which means company registration and public liability cover have been checked, though that doesn't replace asking about prep. You can see the finished villa on this page, and read what the accreditation does and doesn't cover on our Dulux page.",
+  },
+];

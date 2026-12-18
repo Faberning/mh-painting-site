@@ -62,6 +62,7 @@ export const BUSINESS = {
   areaPages: {
     "Millwater": "/house-painters-millwater/",
     "Rodney": "/house-painting-rodney/",
+    "Whangaparāoa": "/villa-painting-whangaparaoa/",
   } as Record<string, string>,
 
   // Max's typical exterior repaint price (relayed by Freddie, 2026-11-08:
