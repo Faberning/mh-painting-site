@@ -16,7 +16,7 @@ const review = r.featured.find((x) => !x.text.endsWith("…")) ?? r.featured[0];
   <div class="tb-body">
     <p class="tb-eyebrow">MH Painting · North Auckland</p>
     <p class="tb-head">{headline}</p>
-    <p class="tb-sub">Painters from Takapuna to Warkworth, across the North Shore, Hibiscus Coast, Rodney and west to Kumeu, Westgate and Hobsonville.</p>
+    <p class="tb-sub">Painters from Takapuna to Mangawhai, across the North Shore, Hibiscus Coast, Rodney and west to Kumeu, Westgate and Hobsonville.</p>
     <ul class="tb-facts">
       <li><span class="tb-stars" aria-hidden="true">★★★★★</span> <strong>{r.rating.toFixed(1)}</strong> from {r.count} Google reviews</li>
       <li>Max has painted for 9 years</li>
@@ -29,7 +29,7 @@ const review = r.featured.find((x) => !x.text.endsWith("…")) ?? r.featured[0];
     <div class="tb-grid">
       <div>
         <a class="btn tb-call" href={tel}>Call Max {BUSINESS.phone}</a>
-        <div class="tb-map" id={`${id}-map`} role="img" aria-label="Map of the area MH Painting covers: Takapuna to Warkworth, west to Kumeu, Westgate and Hobsonville"></div>
+        <div class="tb-map" id={`${id}-map`} role="img" aria-label="Map of the area MH Painting covers: Takapuna to Mangawhai, west to Kumeu, Westgate and Hobsonville"></div>
         <p class="tb-note">We travel to you. The outline is our service area.</p>
       </div>
       <form class="tb-form" id={`${id}-form`} novalidate>
@@ -69,13 +69,13 @@ const review = r.featured.find((x) => !x.text.endsWith("…")) ?? r.featured[0];
   @media (max-width: 700px) { .tb-grid { grid-template-columns: 1fr; } .tb-photo { height: 190px; } .tb-body { padding: 18px; } }
 </style>
 <script is:inline define:vars={{ id }}>
-  // Service-area map: outline from Takapuna up to Warkworth, across the coast and
+  // Service-area map: outline from Takapuna up to Mangawhai, across the coast and
   // round Kumeu, Westgate and Hobsonville. Leaflet loads only when the map scrolls into view.
   (function () {
     var el = document.getElementById(id + '-map');
     if (!el) return;
-    var ring = [[-36.79,174.80],[-36.60,174.85],[-36.40,174.78],[-36.36,174.62],[-36.50,174.45],
-      [-36.68,174.40],[-36.80,174.50],[-36.85,174.60],[-36.81,174.68]];
+    var ring = [[-36.79,174.80],[-36.60,174.85],[-36.40,174.80],[-36.20,174.76],[-36.07,174.66],
+      [-36.06,174.52],[-36.22,174.42],[-36.45,174.38],[-36.68,174.40],[-36.80,174.50],[-36.85,174.60],[-36.81,174.68]];
     function draw() {
       var sc = document.createElement('script'); sc.src = '/vendor/leaflet/leaflet.js';
       sc.onload = function () {
