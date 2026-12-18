@@ -3,8 +3,8 @@
 // Posts to /api/lead (worker.js: Resend -> max@mhpainting.co, copy to
 // freddie@ekomedia.co.nz). `source` says which page it came from so Max's
 // email shows it. Email is required by the handler. Honeypot: company_url.
-interface Props { id: string; source: string; button?: string; scope?: boolean; theme?: "light" | "dark" }
-const { id, source, button = "Get a free quote", scope = false, theme = "light" } = Astro.props;
+interface Props { id: string; source: string; button?: string; scope?: boolean; theme?: "light" | "dark"; compact?: boolean }
+const { id, source, button = "Get a free quote", scope = false, theme = "light", compact = false } = Astro.props;
 ---
 <form class={`lead lead-${theme}`} id={`${id}-form`} data-lead data-source={source} novalidate>
   {scope && (
@@ -36,14 +36,14 @@ const { id, source, button = "Get a free quote", scope = false, theme = "light" 
     <label class="full"><span>Name</span><input id={`${id}-n`} name="name" type="text" autocomplete="name" required /></label>
     <label><span>Phone</span><input id={`${id}-p`} name="phone" type="tel" autocomplete="tel" /></label>
     <label><span>Email</span><input id={`${id}-e`} name="email" type="email" autocomplete="email" required /></label>
-    <label><span>Suburb</span><input id={`${id}-s`} name="suburb" type="text" autocomplete="address-level2" /></label>
-    <label><span>Job</span>
+    {!compact && <label><span>Suburb</span><input id={`${id}-s`} name="suburb" type="text" autocomplete="address-level2" /></label>}
+    <label class={compact ? "full" : ""}><span>Job</span>
       <select name="job">
         <option value="">Select</option>
         <option>Exterior repaint</option><option>Interior repaint</option><option>Roof painting</option>
         <option>Plastering</option><option>New build</option><option>Something else</option>
       </select></label>
-    <label class="full"><span>Anything we should know? (optional)</span><textarea name="details" rows="2"></textarea></label>
+    {!compact && <label class="full"><span>Anything we should know? (optional)</span><textarea name="details" rows="2"></textarea></label>}
     <button class="btn full" type="submit">{button}</button>
     <p class="lmsg full" role="status" hidden></p>
     <small class="full">We reply within a day. We don't share your details.</small>

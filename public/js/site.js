@@ -89,7 +89,7 @@
           areas=[].slice.call(f.querySelectorAll('input[name=area]:checked')).map(function(i){return i.value}),
           size=(f.querySelector('input[name=size]:checked')||{}).value;
       var a=areas.length?(areas.length>1?areas.slice(0,-1).join(', ')+' and '+areas.slice(-1):areas[0]):'';
-      return {kind:kind,areas:a,size:size,text:[kind?'Job: '+kind:'',a?'Areas: '+a:'',size?'Size: '+size:''].filter(Boolean).join('. ')};
+      return {kind:kind,areas:a,size:size,text:[kind?'Scope: '+kind:'',a?'Areas: '+a:'',size?'Size: '+size:''].filter(Boolean).join('. ')};
     }
     if(out){f.addEventListener('change',function(){
       var p=pick();

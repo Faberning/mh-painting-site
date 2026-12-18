@@ -34,7 +34,7 @@ const restBody = p.body.slice(1);
         <h1 style="font-size:clamp(2.4rem,6vw,6rem)">{p.title}.</h1>
         <p>{intro}</p>
         <a class="btn" href="#contact" style="background:var(--graphite);color:#fff">Get a free quote</a>
-        <a class="btn" href={tel} style="background:var(--white)">{BUSINESS.phone}</a>
+        <a class="btn" href={tel} style="background:var(--white);color:var(--graphite)">{BUSINESS.phone}</a>
       </div>
       {lead && <div class="pic"><img src={lead.src} alt={`${p.title}`} width={lead.width} height={lead.height} fetchpriority="high" /></div>}
     </div>
@@ -43,7 +43,7 @@ const restBody = p.body.slice(1);
     <span class="dx"><img src="/img/dulux-accredited.png" alt="Dulux Accredited Painter" width="375" height="40" /></span>
     <div class="f">Fully insured</div>
     <div class="f">{r.rating.toFixed(1)} on Google<small>from {r.count} reviews</small></div>
-    <div class="f">{BUSINESS.experienceYears}+ years on the tools<small>Max, on the tools himself</small></div>
+    <div class="f">{BUSINESS.experienceYears} years on the tools<small>Max, on the tools himself</small></div>
   </section>
   {restBody.length > 0 && (
     <section class="band b2"><div class="cols"><h2 class="pr" data-pr>How we did it</h2><div class="pr" data-pr>{restBody.map((par) => <p>{par}</p>)}</div></div></section>

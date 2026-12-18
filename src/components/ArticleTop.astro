@@ -20,7 +20,7 @@ const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
       <p>{intro}</p>
       {byline && <p class="by">{byline}</p>}
       <a class="btn" href="#tb" style="background:var(--graphite);color:#fff">Get a free quote</a>
-      <a class="btn" href={tel} style="background:var(--white)">{BUSINESS.phone}</a>
+      <a class="btn" href={tel} style="background:var(--white);color:var(--graphite)">{BUSINESS.phone}</a>
     </div>
     <div class="pic"><img src={pic} alt={picAlt} width={picW} height={picH} fetchpriority="high" /></div>
   </div>
