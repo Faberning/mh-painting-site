@@ -102,7 +102,8 @@ export const BUSINESS = {
   },
 
   // Dulux accreditation hub page — every Dulux badge links here.
-  // Accreditation runs to Dec 2026: if it lapses, pull the badge AND this page.
+  // Renewed (Freddie, 2026-12-18); no renewal date or number on record, so none is stated.
+  // If it lapses, pull the badge, this page AND hasCredential in Schema.astro.
   duluxPage: "/dulux-accredited-painter-auckland/",
 
   // --- Google Ads conversion tracking (2026-11-02) ---

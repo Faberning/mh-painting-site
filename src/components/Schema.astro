@@ -5,8 +5,9 @@
 // Deliberately NOT here:
 //  - Review / AggregateRating: Google ignores self-serving reviews on a LocalBusiness
 //    page, and the count must mirror GBP exactly. Reviews show on the page only.
-//  - Dulux accreditation as a credential: it lapses Dec 2026 and Max has not confirmed
-//    renewal. The wording is on the pages, not in markup, until he does.
+//  - Dulux accreditation carries NO dates or numbers: Freddie confirmed on 2026-12-18 that
+//    it has been renewed, but no renewal date or certificate number is on record.
+//    If it ever lapses, remove hasCredential below as well as the badge and Dulux page.
 //  - address / geo: service-area business, so areaServed carries the location signal.
 import { BUSINESS } from "../consts";
 
@@ -65,6 +66,14 @@ biz.hasOfferCatalog = {
   "@type": "OfferCatalog",
   name: "Painting and plastering services",
   itemListElement: allServices.map((s, i) => ({ "@type": "Offer", itemOffered: { "@id": serviceId(s, i) } })),
+};
+
+biz.hasCredential = {
+  "@type": "EducationalOccupationalCredential",
+  name: "Dulux Accredited Painter",
+  credentialCategory: "certification",
+  url: `${url}${BUSINESS.duluxPage}`,
+  recognizedBy: { "@type": "Organization", name: "Dulux", url: "https://www.dulux.co.nz/" },
 };
 
 const person: Record<string, any> = {
