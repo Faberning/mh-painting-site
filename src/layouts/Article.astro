@@ -1,0 +1,27 @@
+---
+// Shared layout for every blog article: nav, back link, H1, byline, then the
+// trust block just below the title, then the article body (slot), then footer.
+// New articles use this layout so the trust block is always in the same place.
+import Base from "./Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import TrustBlock from "../components/TrustBlock.astro";
+interface Props {
+  title: string; description: string; path: string; h1: string;
+  byline?: string; image: string; imageAlt: string; trustHeadline?: string;
+}
+const { title, description, path, h1, byline = "By Max Hindley · MH Painting", image, imageAlt, trustHeadline } = Astro.props;
+---
+<Base title={title} description={description} path={path}>
+  <Nav />
+  <main>
+    <section class="wrap prose">
+      <p><a class="back" href="/blog/">← Blog</a></p>
+      <h1>{h1}</h1>
+      <p style="color:var(--inkSoft);font-size:14px;">{byline}</p>
+      <TrustBlock image={image} alt={imageAlt} headline={trustHeadline} />
+      <slot />
+    </section>
+  </main>
+  <Footer />
+</Base>
