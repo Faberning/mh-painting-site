@@ -539,3 +539,28 @@ footer .soc img{width:32px;height:32px;display:block}
 .proof .star .line,.f .star .line{stroke-width:1.6}
 .note svg.star{display:inline-block;margin-top:0;stroke:none}
 @media(min-width:700px){.note.n2{max-width:none;white-space:nowrap}}
+
+/* ---- quiet line motif on big flat colour blocks (2026-12-18) ---- */
+.wt,.scope,.cta{background:url(/img/motif-light.svg) center/cover no-repeat,var(--pool)}
+.pagehead{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--sky)}
+.band.b1{background:url(/img/motif-dark.svg) center/cover no-repeat,#EEF3F1}
+.band.b2{background:url(/img/motif-dark.svg) center/cover no-repeat,#DCEFF1}
+.band.b3{background:url(/img/motif-dark.svg) center/cover no-repeat,#F3E9CF}
+.band.b4{background:url(/img/motif-dark.svg) center/cover no-repeat,#E0EBDD}
+.band.b5{background:url(/img/motif-dark.svg) center/cover no-repeat,#F1DDD2}
+.trust{background:url(/img/motif-dark.svg) center/cover no-repeat,#DCEFF1}
+.arts{background:url(/img/motif-dark.svg) center/cover no-repeat,linear-gradient(180deg,#F6EFE2,var(--paper))}
+.svc{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
+.prep{background:url(/img/motif-dark.svg) center/cover no-repeat,linear-gradient(180deg,var(--paper) 0,#D9EAF0 62%,#CFE3EE 100%)}
+footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
+
+/* ---- floating cards and images on hover (pointer devices only) ---- */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .wt .cards a,.cards a,.acard,.pcards a,.feat,.ph,.gal .grid figure,.trust .areas>*{
+    transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+  .cards a:hover,.acard:hover,.pcards a:hover,.feat:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 34px 46px -24px rgba(10,30,40,.55)}
+  .cards a:nth-child(even):hover{transform:translateY(calc(clamp(18px,3vw,44px) - 10px)) rotate(.6deg)}
+  .wt .cards a:nth-child(even):hover{transform:translateY(calc(clamp(18px,3vw,44px) - 10px)) rotate(.6deg)}
+  .ph:hover,.gal .grid figure:hover{transform:translateY(-6px) rotate(.4deg);box-shadow:0 30px 44px -26px rgba(10,30,40,.5)}
+  .trust .areas>*:hover{transform:translateY(-4px)}
+}
