@@ -1,0 +1,24 @@
+---
+// ReviewBand: big rating, stars and one Google review over a photo.
+// Facts come from BUSINESS.reviews in consts.ts (rating, count, url and the
+// spotlight review). Pass a photo the page does not already use.
+import { BUSINESS } from "../consts";
+interface Props { image: string; alt?: string; id?: string }
+const { image, alt = "", id = "reviews" } = Astro.props;
+const r = BUSINESS.reviews;
+const s = r.spotlight;
+---
+<section class="rb" id={id} aria-label="Google reviews">
+  <img class="rbg" src={image} alt={alt} width="1100" height="733" loading="lazy" decoding="async" />
+  <div class="rbw">
+    <div class="rbs">
+      <p class="rbn">{r.rating.toFixed(1)}</p>
+      <p class="rbst" aria-hidden="true">★★★★★</p>
+      <p class="rbc">from {r.count} Google reviews</p>
+    </div>
+    <blockquote class="rbq">
+      <p>“{s.text}”</p>
+      <cite>{s.label} · <a href={r.url} target="_blank" rel="noopener noreferrer">Read them all</a></cite>
+    </blockquote>
+  </div>
+</section>

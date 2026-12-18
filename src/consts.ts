@@ -7,7 +7,7 @@
  * Claims discipline (EKO §6): only what is verifiably true is asserted —
  *   - 9 years is MAX'S personal experience, never "years in business" (Co. is new).
  *   - Only Dulux Accredited + fully insured (NOT Master Painters / Resene / coatings).
- *   - Reviews mirror GBP exactly (5.0 / 30) — single source, injected everywhere.
+ *   - Reviews mirror GBP exactly (5.0 / 36) — single source, injected everywhere.
  *   - Free house wash is delivered via partner So Clean — credited, not implied in-house.
  * Service-area business: address + geo are intentionally omitted from schema;
  *   areaServed carries the location signal instead (per Bok: "area service").
@@ -164,10 +164,15 @@ export const BUSINESS = {
   accreditations: ["Dulux Accredited Painter"],
   insured: true,
   reviews: {
-    rating: 5.0, count: 30, url: "https://g.page/r/CcHmBz0_i51sEBM/review",
-    // From the MH Painting Limited Google Business Profile (5.0 / 30).
+    rating: 5.0, count: 36, url: "https://g.page/r/CcHmBz0_i51sEBM/review",
+    // From the MH Painting Limited Google Business Profile (5.0 / 36, read via the GBP API 2026-12-18).
     // Single source — feeds the footer line and the contact-page carousel heading.
     // Display-only (no review schema). Update rating + count from GBP only.
+    // Shown big on the home page (ReviewBand). Verbatim from a public Google review, interior repaint, 14 Dec 2026; reviewer not named.
+    spotlight: {
+      text: "He was affordable, professional and really easy to deal with. We couldn't be happier with the finished result and would happily recommend Max to anyone looking for a great painter.",
+      label: "Google review, interior repaint, December 2026",
+    },
     featured: [
       { name: "Susan Bradburn", stars: 5,
         text: "We couldn't be happier with the exterior painting of our house recently. From start to finish they were professional…" },
