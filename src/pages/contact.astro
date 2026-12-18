@@ -8,26 +8,27 @@ const r = BUSINESS.reviews;
 const desc = "Get a free quote from MH Painting — new builds and repaints across north Auckland. Call 020 4076 7979 or send a few details.";
 ---
 <Base title="Free Painting Quote, North Auckland" description={desc} path="/contact">
-  <section class="pagehead">
+  <section class="pagehead cgrad">
     <h1>Get a quote.</h1>
     <p>We cover {BUSINESS.coverageSummary}. Commercial and residential.</p>
     <a class="btn" href={tel} style="background:var(--graphite);color:#fff">Call Max {BUSINESS.phone}</a>
     <a class="btn" href={`mailto:${BUSINESS.email}`} style="background:var(--white);color:var(--graphite)">{BUSINESS.email}</a>
   </section>
-  <section class="band b2"><div class="cols">
+  <section class="band cbrev" id="reviews"><div class="cbwrap">
+    <div class="bigstars" role="img" aria-label={`${r.rating.toFixed(1)} out of 5 stars`}>{[0,1,2,3,4].map(() => <span>★</span>)}</div>
+    <p class="bigscore"><b>{r.rating.toFixed(1)}</b> on Google from {r.count} reviews</p>
+    <div class="revs">
+      {r.featured.map((x) => (<div class="rev"><div class="st" aria-label={`${x.stars} out of 5 stars`}>{"★".repeat(x.stars)}</div><p>{x.text}</p><b>{x.name}</b><small>Google review</small></div>))}
+    </div>
+    <p class="leave"><a href={r.url} target="_blank" rel="noopener noreferrer">Leave a review on Google →</a></p>
+  </div></section>
+  <section class="band cbform"><div class="cols">
     <div>
       <h2>Send the job through</h2>
       <p style="margin-top:1em">Free house wash with every full exterior repaint, through our partner <a href="https://www.soclean.co.nz/" target="_blank" rel="noopener noreferrer">So Clean</a>. Mention it in your message.</p>
       <p>By sending this you agree we can contact you about your enquiry. We don't share your details.</p>
     </div>
     <div class="card" style="background:var(--white);border-radius:8px;padding:clamp(18px,2.4vw,32px)"><QuoteForm id="contact" source="contact" button="Send enquiry" /></div>
-  </div></section>
-  <section class="band b1" id="reviews"><div style="max-width:1500px;margin-inline:auto">
-    <h2>{r.rating.toFixed(1)} on Google from {r.count} reviews</h2>
-    <div class="revs" style="margin-top:1.2em">
-      {r.featured.map((x) => (<div class="rev"><div class="st" aria-label={`${x.stars} out of 5 stars`}>{"★".repeat(x.stars)}</div><p>{x.text}</p><b>{x.name}</b><small>Google review</small></div>))}
-    </div>
-    <p style="margin-top:1.4em"><a href={r.url} target="_blank" rel="noopener noreferrer">Leave a review on Google →</a></p>
   </div></section>
   <script type="application/ld+json" set:html={ld(webPage({ path: "/contact/", name: "Contact mh painting", description: desc, type: "ContactPage", crumbs: [{ name: "Contact", path: "/contact/" }] }))} />
 </Base>

@@ -591,3 +591,15 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
   .menu a{display:block;padding:13px 14px;border-radius:9px;text-decoration:none;color:var(--graphite)}
   .menu a:active,.menu a:hover{background:var(--sky)}
 }
+
+/* Contact page: gradient taken from the Langs Beach photo (lilac sky into pool teal into warm sand) */
+.pagehead.cgrad{background:url(/img/motif-dark.svg) center/cover no-repeat,linear-gradient(160deg,#d1dbf2 0%,#9fd3e0 48%,#55C7D1 100%)}
+.pagehead.cgrad::before{background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 66%)}
+.cbrev{background:url(/img/motif-dark.svg) center/cover no-repeat,linear-gradient(180deg,#55C7D1 0%,#a9dcdc 38%,#f3e9cf 100%);text-align:center}
+.cbwrap{max-width:1100px;margin-inline:auto}
+.bigstars{display:flex;justify-content:center;gap:clamp(4px,1.5vw,18px);font-size:clamp(3rem,10vw,7rem);line-height:1;color:#F2B01E;text-shadow:0 2px 0 rgba(26,32,35,.35),0 0 0 #1a2023;-webkit-text-stroke:2px #1a2023}
+.cbrev .bigscore{margin:.5em auto 1.6em;font-size:clamp(1.3rem,2.4vw,2rem);max-width:none}
+.cbrev .bigscore b{font-family:var(--f-display);font-size:1.5em}
+.cbrev .revs{text-align:left}
+.cbrev .leave{margin-top:1.6em;max-width:none}
+.cbform{background:url(/img/motif-dark.svg) center/cover no-repeat,linear-gradient(180deg,#f3e9cf 0%,#EEF3F1 100%)}
