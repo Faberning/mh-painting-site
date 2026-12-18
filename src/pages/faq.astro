@@ -1,11 +1,9 @@
 ---
-// faq.astro — AI-citation legibility page (2026-07-16 brief), not a Google
-// rich-snippet play (Google dropped FAQ rich results for non gov/health
-// sites). Plain, fully-expanded Q&A text so crawlers read it directly, no
-// JS-gated accordion. Copy + schema both come from src/faq.ts — one source.
+// faq.astro — AI-citation legibility page (2026-07-16 brief). Plain,
+// fully-expanded Q&A so crawlers read it directly (details are open, no
+// JS-gated accordion). Copy + schema both come from src/faq.ts — one source.
 import Base from "../layouts/Base.astro";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
+import CtaBand from "../components/CtaBand.astro";
 import { BUSINESS } from "../consts";
 import { FAQS } from "../faq";
 
@@ -22,36 +20,10 @@ const faqSchema = {
 };
 ---
 <Base title="FAQ" description={desc} path="/faq">
-  <Nav />
-  <main>
-    <section class="wrap prose">
-      <p class="eyebrow">Questions we get asked</p>
-      <h1>Frequently asked questions.</h1>
-      <p class="lead">Straight answers on cost, prep and timing — from {BUSINESS.owner} at {BUSINESS.name}.</p>
-      <p class="area-note">We cover {BUSINESS.coverageSummary}.</p>
-
-      <div class="faq-list">
-        {FAQS.map((f) => (
-          <div class="faq-item">
-            <h2>{f.question}</h2>
-            <p>{f.answer}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="cta-row">
-        <a class="btn" href="/contact/">Get a free quote</a>
-      </div>
-    </section>
-  </main>
-  <Footer />
+  <section class="pagehead"><h1>Painting FAQ</h1><p>Straight answers on cost, prep and timing, from {BUSINESS.owner} at {BUSINESS.name}. We cover {BUSINESS.coverageSummary}.</p></section>
+  <section class="faq"><div class="wrap">
+    {FAQS.map((f) => (<details open><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+  </div></section>
+  <CtaBand source="faq" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <style>
-    .area-note { color: var(--inkSoft); font-size: 15px; margin-top: -4px; }
-    .faq-list { margin-top: 12px; }
-    .faq-item { padding: 26px 0; border-bottom: 1px solid var(--line); }
-    .faq-item:first-child { padding-top: 0; }
-    .faq-item h2 { font-size: clamp(19px, 2.2vw, 23px); margin-bottom: 10px; }
-    .faq-item p { font-size: 15.5px; color: var(--inkSoft); line-height: 1.65; max-width: 70ch; }
-  </style>
 </Base>

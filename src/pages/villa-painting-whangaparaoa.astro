@@ -1,0 +1,128 @@
+---
+// villa-painting-whangaparaoa.astro — villa geo lever page (2026-12-18).
+// Proof: a villa repainted by Max at Tindalls Beach (suburb only — never
+// the street address; the aerial photo is cropped to the house and shows no
+// plate). Freddie confirmed 2026-12-18 that Max painted it.
+//
+// OPEN ITEMS (do not publish until closed):
+//  - Photos are from a sale-listing shoot owned by others (Drive folder
+//    owned by other people). Max/Freddie must confirm permission to use them.
+//  - Scope/products/year come from Freddie (2026-12-18, relaying Max): done
+//    this year, Dulux paints, full exterior and interior with all the prep.
+//    No dates, product names or prep detail beyond that are stated.
+// Fences: no prices beyond consts.typicalExteriorRepaint with its caveat, no
+// warranty, no superlatives. Lead-paint facts are sourced to WorkSafe.
+//
+// Video/posts: RingVideo / RingLinks render from src/ring.ts once live.
+import Base from "../layouts/Base.astro";
+import TrustBlock from "../components/TrustBlock.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { BUSINESS } from "../consts";
+import RingLinks from "../components/RingLinks.astro";
+import RingVideo from "../components/RingVideo.astro";
+import { VILLA_FAQS } from "../faq";
+
+const path = "/villa-painting-whangaparaoa/";
+const pageUrl = `${BUSINESS.url}${path}`;
+const desc = "A Tindalls Beach villa we repainted, what to know about lead paint and prep on an older weatherboard home, and straight answers to what owners ask.";
+const heroImg = `${BUSINESS.url}/projects/villa-tindalls-beach/hero.jpg`;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: VILLA_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: "Villa painting on the Whangaparāoa Peninsula",
+  description: desc,
+  primaryImageOfPage: { "@type": "ImageObject", url: heroImg, width: 1600, height: 1067 },
+  about: { "@id": `${BUSINESS.url}/#business` },
+  mentions: ["Whangaparāoa", "Gulf Harbour", "Stanmore Bay", "Manly", "Hibiscus Coast"]
+    .filter((p) => (BUSINESS.areaServed as readonly string[]).includes(p))
+    .map((p) => ({ "@type": "Place", name: p })),
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${BUSINESS.url}/` },
+      { "@type": "ListItem", position: 2, name: "Villa painting on the Whangaparāoa Peninsula", item: pageUrl },
+    ],
+  },
+};
+---
+<Base title="Villa Painting on the Whangaparāoa Peninsula" description={desc} path={path}>
+
+<section class="track vtrack" id="top" aria-label="Villa painting on the Whangaparāoa Peninsula">
+  <div class="stage s-villa">
+    <div class="fig">
+      <img class="base" src="/img/v-hero-pencil.webp" alt="" width="1800" height="1200">
+      <img class="l la" src="/img/v-hero.webp" alt="Pale blue weatherboard villa at Tindalls Beach after a repaint, with white verandah fretwork, charcoal gutters and roof, and a timber deck at sunset" width="1800" height="1200">
+    </div>
+    <div class="scrim"></div>
+    <div class="copy">
+      <p class="crumb rv" style="--t:.74"><a href="/">Home</a> / Villa painting</p>
+      <h1 class="rv" style="--t:.78">Villa painting on the Whangaparāoa Peninsula.</h1>
+      <p class="rv" style="--t:.84">We repainted this villa at Tindalls Beach: pale blue weatherboards, white fretwork and joinery, and a charcoal roof and gutters.</p>
+      <div class="rv" style="--t:.9"><a class="btn" href="#tb">Get a free quote</a><a class="tel" href="tel:+642040767979">020 4076 7979</a></div>
+    </div>
+    <span class="hint">scroll to paint it</span>
+  </div>
+</section>
+
+<TrustBlock image="/img/p-little-manly-cliff-house-3.webp" alt={'Little Manly cliff house repainted pale blue'} source="villa" />
+
+<section class="villa-intro"><div class="wrap v2col">
+  <div>
+    <h2 class="pr" data-pr data-hold>The Tindalls Beach villa</h2>
+    <p class="lede pr" data-pr>This is a bay-front villa on the Whangaparāoa Peninsula, on the sea side of the Hibiscus Coast. The finished paintwork is a pale blue on the weatherboards, a crisp white on the verandah fretwork, windows and trim, and charcoal on the roof and gutters. Inside, the living room is a deep teal against white ceilings and trim.</p>
+    <p class="lede pr" data-pr style="margin-top:1em">Villas are won or lost on the detail: fretwork, brackets, sash windows and the lines where the colours meet. That is where careful prep and a steady hand show, and it is why we look at an older home before we quote it.</p>
+  </div>
+  <figure class="ph "><div class="box"><img src="/img/v-bench-pencil.webp" alt="" loading="lazy" width="1800" height="1200"><img class="c" src="/img/v-bench.webp" alt="Side verandah of the Tindalls Beach villa, pale blue weatherboards with white fretwork and sash windows beside a timber deck" loading="lazy" width="1800" height="1200"></div><figcaption class="pr">Side verandah, pale blue weatherboards with white fretwork and sash windows.</figcaption></figure>
+</div></section>
+
+<section class="gal"><div class="wrap v2col" style="padding-top:0">
+  <figure class="ph "><div class="box"><img src="/img/v-living-pencil.webp" alt="" loading="lazy" width="1800" height="1200"><img class="c" src="/img/v-living.webp" alt="Villa living room painted deep teal with white ceiling and trim, with French doors opening to the deck and the sea beyond" loading="lazy" width="1800" height="1200"></div><figcaption class="pr">Living room, deep teal against white ceiling and trim.</figcaption></figure>
+  <figure class="ph "><div class="box"><img src="/img/v-aerial-pencil.webp" alt="" loading="lazy" width="1800" height="1200"><img class="c" src="/img/v-aerial.webp" alt="Aerial view of the repainted blue villa at Tindalls Beach with the Hauraki Gulf behind it at sunset" loading="lazy" width="1800" height="1200"></div><figcaption class="pr">The finished house with the Hauraki Gulf behind it.</figcaption></figure>
+</div></section>
+
+<RingVideo path={path} />
+
+<section class="know-s" id="lead-paint"><div class="wrap">
+  <h2 class="pr" data-pr data-hold>What to know before repainting a villa</h2>
+  <div class="know">
+    <div class="k1"><h3>Lead paint</h3><p>WorkSafe's guidance is to presume paintwork on a building from before 1980 is lead-based unless records or testing show otherwise. Lead in old paint is not automatically a danger, and WorkSafe says removing it is likely to cause more exposure than leaving it in place. If the old paint is in good condition it can be overcoated. If it is flaking or damaged it has to come off, with dust and debris controlled. <a href="https://www.worksafe.govt.nz/topic-and-industry/hazardous-substances/guidance/substances/managing-lead-based-paint/" rel="noopener" target="_blank">WorkSafe: managing lead-based paint</a>.</p></div>
+    <div class="k2"><h3>Moisture</h3><p>Fresh paint can hide a moisture problem rather than fix it. Before painting an older weatherboard house we check with moisture meters and infrared, so anything wet or damaged is dealt with before it gets coated over.</p></div>
+    <div class="k3"><h3>Prep</h3><p>Repainting exteriors starts with proper prep: washed, scraped, sanded, filled and primed, depending on what the surface needs. The right system is then applied for excellent adhesion and a finish that stands up to New Zealand's harsh weather.</p></div>
+    <div class="k4"><h3>Colour</h3><p>The same WorkSafe guidance says the top coat over old paintwork should be light in colour to avoid thermal stress on the coats underneath. If you want a dark scheme on an older house, ask what it means for the prep and system before you choose.</p></div>
+  </div>
+  <p class="lede" style="margin-top:1.4em;font-size:1rem">Every house is different. These are the questions we'd work through with you at a quote, not a promise about any particular house.</p>
+</div></section>
+
+<section class="cost"><div class="wrap">
+  <div class="big">{BUSINESS.typicalExteriorRepaint}</div>
+  <div><h2>What a villa repaint costs</h2><p>Max's typical exterior repaint comes to {BUSINESS.typicalExteriorRepaint}, but it varies a lot with the size of the house and how much prep it needs, and a villa with a lot of detail usually has plenty. It is an average, not a quote. We'll look at the house and give you a fixed price. Free house wash with every full exterior repaint, through our partner So Clean.</p></div>
+</div></section>
+
+<section class="acc"><div class="wrap">
+  <img src="/img/dulux-accredited.png" alt="Dulux Accredited Painter">
+  <div><h2 style="font-size:clamp(1.8rem,3.4vw,3.2rem)">Why accreditation matters on a character home</h2><p class="lede">We're a Dulux Accredited Painter: Dulux requires its accredited painters to hold current company registration and at least $2 million of public liability cover, and those are monitored independently. It doesn't replace asking what prep is in your quote, but it means the basics have been checked.</p></div>
+</div></section>
+
+<RingLinks path={path} />
+<section class="faq"><div class="wrap">
+  <h2 class="pr" data-pr>Questions villa owners ask.</h2>
+  {VILLA_FAQS.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+  <p class="more">More answers on our <a href="/faq/">painting FAQ</a>.</p>
+</div></section>
+<CtaBand source="villa-footer" heading="Got a villa that needs painting?" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+</Base>

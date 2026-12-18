@@ -14,21 +14,14 @@ const posts = [
 ].filter(Boolean) as { href: string; label: string }[];
 const siblings = RING_PAGES.filter((p) => p.path !== path);
 ---
-{posts.length > 0 && (
-  <p class="ring-links">
-    We've also posted about this on{" "}
-    {posts.map((it, i) => (
-      <>{i > 0 && (i === posts.length - 1 ? " and " : ", ")}<a href={it.href} rel="noopener" target="_blank">{it.label}</a></>
-    ))}.
-  </p>
-)}
-<p class="ring-links">
-  More answers:{" "}
-  {siblings.map((p, i) => (
-    <>{i > 0 && " · "}<a href={p.path}>{p.label}</a></>
-  ))}
-</p>
-<style>
-  .ring-links { margin-top: 14px; font-size: 15px; color: var(--inkSoft); }
-  .ring-links a { color: var(--accentDeep); }
-</style>
+<div class="ringrow">
+  {posts.length > 0 && (
+    <>
+      <b>We've also posted about this</b>
+      <ul class="ring">
+        {posts.map((it) => <li class="on"><a href={it.href} rel="noopener" target="_blank">{it.label}</a></li>)}
+      </ul>
+    </>
+  )}
+  <p>More answers: {siblings.map((p, i) => <>{i > 0 && " · "}<a href={p.path}>{p.label}</a></>)}{path !== "/articles/6-signs-to-repaint-your-auckland-home-exterior/" && <> · <a href="/articles/6-signs-to-repaint-your-auckland-home-exterior/">6 signs it's time to repaint</a></>}</p>
+</div>

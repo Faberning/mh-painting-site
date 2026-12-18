@@ -1,0 +1,10 @@
+---
+// A photo that starts as a pencil drawing and fills with colour as it scrolls
+// into view (driven by site.js). Pass the colour image and its pencil twin.
+interface Props { src: string; pencil: string; alt: string; caption?: string; cls?: string; w?: number; h?: number }
+const { src, pencil, alt, caption, cls = "", w = 1400, h = 933 } = Astro.props;
+---
+<figure class={`ph ${cls}`}>
+  <div class="box"><img src={pencil} alt="" loading="lazy" width={w} height={h} /><img class="c" src={src} alt={alt} loading="lazy" width={w} height={h} /></div>
+  {caption && <figcaption class="pr" set:html={caption} />}
+</figure>

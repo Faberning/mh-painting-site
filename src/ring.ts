@@ -28,6 +28,7 @@ export const RING_PAGES: { path: string; label: string }[] = [
   { path: "/house-painters-millwater/", label: "House painting in Millwater" },
   { path: "/house-painting-rodney/", label: "House painting in Rodney" },
   { path: "/roof-painting-auckland/", label: "Roof painting in north Auckland" },
+  { path: "/villa-painting-whangaparaoa/", label: "Villa painting on the Whangaparāoa Peninsula" },
 ];
 
 export const RING: Record<string, RingLinks> = {
@@ -71,4 +72,7 @@ export const RING: Record<string, RingLinks> = {
     // Facebook post on Max's Page, posted 2026-11-20.
     facebookPost: "https://www.facebook.com/890262937512763/posts/122145148683240802",
   },
+  // Villa page (2026-12-18). No posts or video yet: add entries ONLY once
+  // each one is live and public.
+  "/villa-painting-whangaparaoa/": {},
 };

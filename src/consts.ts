@@ -48,6 +48,16 @@ export const BUSINESS = {
     "Auckland",
   ],
 
+  // Service-area tiles for the trust block (2026-12-18, Freddie: Takapuna to
+  // Warkworth/Mangawhai, Hibiscus Coast across to West Auckland, a circle
+  // round Kumeu, Westgate and Hobsonville, back to the North Shore).
+  serviceAreaGroups: [
+    { name: "Rodney", places: "Mangawhai · Warkworth · Waipu · Te Arai" },
+    { name: "Hibiscus Coast", places: "Orewa · Silverdale · Whangaparāoa · Millwater" },
+    { name: "North Shore", places: "Albany · Long Bay · Browns Bay · Takapuna" },
+    { name: "North West", places: "Kumeu · Westgate · Hobsonville · Riverhead" },
+  ],
+
   // Hand-written prose corridor summary — the single source for every
   // sentence-form mention of coverage (footer, home, contact, FAQ, roof
   // page). Never .join() `areaServed` into copy: the array drives machine
@@ -62,6 +72,7 @@ export const BUSINESS = {
   areaPages: {
     "Millwater": "/house-painters-millwater/",
     "Rodney": "/house-painting-rodney/",
+    "Whangaparāoa": "/villa-painting-whangaparaoa/",
   } as Record<string, string>,
 
   // Max's typical exterior repaint price (relayed by Freddie, 2026-11-08:
@@ -182,3 +193,13 @@ export const BUSINESS = {
     fontBody: "'Inter', -apple-system, sans-serif",
   },
 } as const;
+
+/**
+ * Indexing switch. The redesigned site is built but must NOT be indexed until
+ * Freddie says every GEO ring (videos, GBP, LinkedIn, Instagram, Facebook) is
+ * complete. While `open` is false: every page gets <meta name="robots"
+ * content="noindex, nofollow">, the Worker adds an X-Robots-Tag header,
+ * robots.txt disallows everything, and no sitemap is generated or advertised.
+ * To go live in search: set `open` to true, then submit the sitemap.
+ */
+export const INDEXING = { open: false } as const;

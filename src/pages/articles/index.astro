@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { BUSINESS } from "../../consts";
+const desc = "Practical painting advice for north Auckland homeowners — Dulux Accredited, villas, roofs, coastal weather and when to repaint, from MH Painting.";
+const items = [
+  { href: BUSINESS.duluxPage, img: "t-entry", tag: "Guide", t: "What Dulux Accredited actually checks", d: "What a Dulux Accredited Painter has to have, what the accreditation doesn't cover, and how to find one in north Auckland." },
+  { href: "/house-painters-millwater/", img: "t-rise", tag: "Suburb guide", t: "House painting in Millwater, for the first repaint", d: "Many Millwater homes are reaching their first exterior repaint. What we found under the paint on a Pioneer Rise house." },
+  { href: "/house-painting-rodney/", img: "t-warkworth", tag: "Area guide", t: "House painting in Rodney: cost, coastal weather and moisture", d: "What a repaint costs, how to protect paint on the coast, and whether fresh paint can hide moisture." },
+  { href: "/roof-painting-auckland/", img: "t-roof-after", tag: "Roof guide", t: "Roof painting in north Auckland", d: "The right paint for your roof type, properly treated and coated. A premium finish that adds years back onto your roof." },
+  { href: "/villa-painting-whangaparaoa/", img: "v-hero", tag: "Villa guide", t: "Villa painting on the Whangaparāoa Peninsula", d: "A Tindalls Beach villa we repainted, what to know about lead paint and prep, and straight answers to what villa owners ask." },
+  { href: "/articles/6-signs-to-repaint-your-auckland-home-exterior/", img: "t-manly", tag: "Repaints", t: "6 signs it's time to repaint your home's exterior", d: "Auckland's UV, salt air and rain wear exterior paint down fast. Six clear signs it's time to repaint, and what each one is telling you." },
+];
+---
+<Base title="Articles" description={desc} path="/articles">
+  <section class="pagehead" aria-label="Articles"><h1>Articles</h1><p>Advice from the brush: plain, useful painting answers for north Auckland homes.</p></section>
+  <section class="arts"><div class="wrap"><div class="acards">
+    {items.map((a) => (
+      <a class="acard" href={a.href}><div class="ai"><img src={`/img/${a.img}.webp`} alt="" loading="lazy" /><em>{a.tag}</em></div><div class="ab"><h3>{a.t}</h3><p>{a.d}</p></div></a>
+    ))}
+  </div></div></section>
+  <CtaBand source="articles" />
+</Base>

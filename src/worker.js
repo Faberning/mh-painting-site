@@ -14,6 +14,8 @@
  * (or the key is set) sends just log and the form still succeeds.
  */
 
+import { INDEXING } from "./consts.ts";
+
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
 // From a verified SUBDOMAIN (keeps the root domain's deliverability clean).
@@ -48,7 +50,15 @@ export default {
     }
 
     // --- Everything else: static assets via the binding (never self-fetch) ---
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // Redesign hold: while INDEXING.open is false, tell crawlers not to index
+    // anything (belt and braces with the meta tag and robots.txt).
+    if (!INDEXING.open) {
+      const held = new Response(res.body, res);
+      held.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      return held;
+    }
+    return res;
   },
 };
 
