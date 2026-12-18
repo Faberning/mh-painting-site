@@ -86,7 +86,7 @@ p{max-width:62ch;text-wrap:pretty}
 .copy .btn:hover{background:var(--pool)}
 .note{position:absolute;z-index:4;font-family:var(--f-hand);font-weight:600;font-size:clamp(1.15rem,1.7vw,1.75rem);line-height:1.05;color:var(--graphite);text-shadow:0 0 6px var(--paper),0 0 6px var(--paper),0 0 12px var(--paper);max-width:11em;pointer-events:none;opacity:calc(1 - var(--p)*3.2)}
 .note svg{display:block;stroke:var(--graphite);fill:none;stroke-width:2;stroke-linecap:round;margin-top:2px}
-.n1{left:12%;top:17%;transform:rotate(-4deg)}
+.n1{left:25%;top:40%;max-width:6.4em;text-align:center;transform:rotate(-3deg)}
 .n2{left:62%;top:21%;transform:rotate(3deg)}
 .hint{position:absolute;right:var(--gut);bottom:clamp(30px,7vh,70px);z-index:4;font-family:var(--f-hand);font-size:1.5rem;color:var(--graphite);text-shadow:0 0 8px var(--paper);opacity:calc(1 - var(--p)*8)}
 .hint svg{display:inline-block;vertical-align:middle;margin-left:6px;stroke:var(--graphite);fill:none;stroke-width:2;stroke-linecap:round;animation:nudge 2.4s var(--ease-out) infinite}
@@ -95,7 +95,7 @@ p{max-width:62ch;text-wrap:pretty}
   .copy{right:var(--gut);width:auto;bottom:max(24px,env(safe-area-inset-bottom))}
   .copy h1,.copy h2{font-size:clamp(2.5rem,12vw,3.9rem)}
   .copy p{font-size:1.02rem}
-  .n1{left:7%;top:16%}.n2{display:none}
+  .n1{left:43%;top:37%;max-width:5.6em}.n2{display:none}
   .hint{display:none}
   }
 @media(max-width:860px) and (max-height:700px){.copy p{display:none}}
