@@ -514,7 +514,7 @@ footer .dxb{height:auto;width:200px;max-width:100%;margin:12px 0 0;display:block
 @media(prefers-reduced-motion:reduce){.nav{transition:none}}
 footer .mock{max-width:none}
 
-footer .soc{grid-column:1/-1;display:flex;gap:.7rem;flex-wrap:wrap}
-footer .soc a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;transition:transform .2s}
+footer .soc{grid-column:1/-1;display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+footer .soc a{display:block;line-height:0;transition:transform .2s}
 footer .soc a:hover{transform:translateY(-3px)}
-footer .soc img{width:26px;height:26px}
+footer .soc img{width:32px;height:32px;display:block}
