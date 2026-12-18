@@ -570,4 +570,11 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
   .wt .cards a:nth-child(even):hover{transform:translateY(calc(clamp(18px,3vw,44px) - 10px)) rotate(.6deg)}
   .ph:hover,.gal .grid figure:hover{transform:translateY(-6px) rotate(.4deg);box-shadow:0 30px 44px -26px rgba(10,30,40,.5)}
   .trust .areas>*:hover{transform:translateY(-4px)}
+  .ringrow a{display:inline-block;transition:transform .35s var(--ease-out)}.ringrow a:hover{transform:translateY(-4px) rotate(-1deg)}
 }
+
+.scopepic{position:relative;display:block;margin-top:clamp(22px,3vw,44px);max-width:560px;border-radius:10px;overflow:hidden;box-shadow:0 30px 44px -26px rgba(10,50,56,.65);transform:rotate(-1.2deg);text-decoration:none;color:#fff}
+.scopepic img{display:block;width:100%;height:auto}
+.scopepic span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 11px;background:linear-gradient(180deg,transparent,rgba(14,20,24,.7));font-family:var(--f-display);font-weight:700;font-stretch:90%}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.scopepic{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}.scopepic:hover{transform:translateY(-8px) rotate(.4deg);box-shadow:0 36px 48px -24px rgba(10,50,56,.6)}}
+@media(max-width:860px){.scopepic{max-width:none}}
