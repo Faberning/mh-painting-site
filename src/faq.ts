@@ -222,12 +222,22 @@ export const VILLA_FAQS: Faq[] = [
   {
     question: "How much does it cost to repaint a villa exterior?",
     answer:
-      "It depends a great deal on the size of the house and how much prep it needs. Max says a typical exterior repaint comes to around $15,000, but that's an average, not a quote: a large villa with a lot of fretwork, or one that needs a lot of prep, will cost more. We'll come and look at the house and give you a fixed quote.",
+      "It depends a great deal on the size of the house and how much prep it needs. Max says a typical exterior repaint comes to around $15,000 plus GST, but that's an average, not a quote, and scaffolding is not included: a large villa with a lot of fretwork, or one that needs a lot of prep, will cost more. We'll come and look at the house and give you a fixed quote.",
   },
   {
     question: "How do you check an old weatherboard villa for moisture before painting?",
     answer:
-      "We check with moisture meters and infrared before painting, because fresh paint can hide a moisture problem rather than fix it. If a board is wet or damaged, that needs sorting before it gets coated. Ask any painter you're considering how they check, and what they'll do if they find something.",
+      "We check with a moisture meter and infrared before painting, because fresh paint can hide a moisture problem rather than fix it. If a reading is high inside, we bring in dehumidifiers. Outside, we open the area up or wait for some sunshine before it gets coated. Ask any painter you're considering how they check, and what they'll do if they find something.",
+  },
+  {
+    question: "Is scaffolding included in a villa repaint quote?",
+    answer:
+      "No, scaffolding isn't included in our quote. We have a trade agreement with a scaffolding company, so we can arrange it at a cost-effective rate. Ask any painter whether scaffolding is in their price, because it is one of the main reasons quotes for the same house differ.",
+  },
+  {
+    question: "Do you test for lead or asbestos before painting an older house?",
+    answer:
+      "Yes. When we suspect lead paint or asbestos, we can arrange testing before any sanding or scraping starts, so the prep is planned around what is actually there. If you know your house is pre-1980, tell us before we quote.",
   },
   {
     question: "How do I choose a painter for a character home?",
