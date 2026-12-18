@@ -43,7 +43,7 @@ const restBody = p.body.slice(1);
     <span class="dx"><img src="/img/dulux-accredited.png" alt="Dulux Accredited Painter" width="375" height="40" /></span>
     <div class="f">Fully insured</div>
     <div class="f">{r.rating.toFixed(1)} on Google<small>from {r.count} reviews</small></div>
-    <div class="f">{BUSINESS.experienceYears} years on the tools<small>Max, on the tools himself</small></div>
+    <div class="f">{BUSINESS.experienceYears} years of quality work</div>
   </section>
   {restBody.length > 0 && (
     <section class="band b2"><div class="cols"><h2 class="pr" data-pr>How we did it</h2><div class="pr" data-pr>{restBody.map((par) => <p>{par}</p>)}</div></div></section>

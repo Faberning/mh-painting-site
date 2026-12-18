@@ -14,7 +14,7 @@ const review = r.featured.find((x) => !x.text.endsWith("…")) ?? r.featured[0];
 <section class="trust" id={id} aria-label="Why people choose mh painting">
   <div class="tp">
     <img src={image} alt={alt} width="1400" height="933" loading="lazy" decoding="async" />
-    <div class="badge"><img src="/img/dulux-accredited.png" alt="Dulux Accredited Painter" width="375" height="40" /><b>Fully insured.<br />Max on the tools.</b></div>
+    <div class="badge"><img src="/img/dulux-accredited.png" alt="Dulux Accredited Painter" width="375" height="40" /><b>Fully insured.<br />{BUSINESS.experienceYears} years of quality work.</b></div>
   </div>
   <div class="tr">
     <h2>{headline}</h2>
