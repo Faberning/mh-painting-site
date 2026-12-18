@@ -175,6 +175,16 @@ export const BUSINESS = {
     "https://app.companiesoffice.govt.nz/co/9354055",
   ],
 
+  // --- Footer social icons (2026-12-18). url: null = not live yet, so the
+  // icon is not rendered. Set the URL when the profile exists. Never a placeholder link. ---
+  socials: [
+    { key: "facebook", label: "Facebook", url: "https://www.facebook.com/profile.php?id=890262937512763" },
+    { key: "youtube", label: "YouTube", url: "https://www.youtube.com/channel/UCMg_AeF09TxhXhpOokr91bA" },
+    { key: "google", label: "Google reviews", url: "https://g.page/r/CcHmBz0_i51sEBM/review" },
+    { key: "instagram", label: "Instagram", url: null as string | null },
+    { key: "linkedin", label: "LinkedIn", url: null as string | null },
+  ],
+
   // --- Brand tokens (MH palette: charcoal / terracotta / cream) ---
   // "Fresh Coat" adds the tonal range (soft/deep variants) the redesign's
   // depth (nav blur, marquee, scoper panel, final CTA scrim) needs — same

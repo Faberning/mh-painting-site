@@ -23,5 +23,10 @@ const year = new Date().getFullYear();
     <b>On Google</b>
     <a href={BUSINESS.reviews.url}>★ {BUSINESS.reviews.rating.toFixed(1)} from {BUSINESS.reviews.count} reviews</a>
   </div>
+  <nav class="soc" aria-label="MH Painting on social media">
+    {BUSINESS.socials.filter((x) => x.url).map((x) => (
+      <a href={x.url} rel="noopener" target="_blank" aria-label={x.label} title={x.label}><img src={`/img/social/${x.key}.svg`} alt="" width="28" height="28" loading="lazy" /></a>
+    ))}
+  </nav>
   <p class="mock">© {year} {BUSINESS.legalName}. All photos are our own work.</p>
 </footer>
