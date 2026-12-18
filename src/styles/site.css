@@ -530,3 +530,12 @@ footer .soc img{width:32px;height:32px;display:block}
 .rb .rbq cite{display:block;margin-top:14px;font-family:var(--f-display);font-style:normal;font-size:.9rem;color:#C9D5DA}
 .rb .rbq a{color:var(--pool)}
 @media(max-width:820px){.rb .rbw{grid-template-columns:1fr}}
+
+/* hand-drawn pencil star: graphite outline, yellow shine inside */
+.star{display:inline-block;vertical-align:-.22em;margin:0 .05em;width:1.15em;height:1.1em;overflow:visible;transform:rotate(-6deg)}
+.note .star{margin-top:0}
+.star .line{fill:none;stroke:var(--graphite);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.star .fill{fill:#FFC400;stroke:none;filter:drop-shadow(0 0 3px rgba(255,196,0,.9))}
+.proof .star .line,.f .star .line{stroke-width:1.6}
+.note svg.star{display:inline-block;margin-top:0;stroke:none}
+@media(min-width:700px){.note.n2{max-width:none;white-space:nowrap}}
