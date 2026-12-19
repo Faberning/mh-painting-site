@@ -26,7 +26,6 @@ const year = new Date().getFullYear();
         <a href={x.url} rel="noopener" target="_blank" aria-label={x.label} title={x.label}><img src={`/img/social/${x.key}.svg`} alt="" width="32" height="32" loading="lazy" /></a>
       ))}
     </nav>
-    <p class="credit"><span>Created by</span> <a href="https://ekomedia.co.nz" rel="noopener" target="_blank"><img src="/img/eko-media-credit.webp" alt="Eko Media" width="450" height="260" loading="lazy" /></a></p>
   </div>
-  <p class="mock">© {year} {BUSINESS.legalName}. All photos are our own work.</p>
+  <div class="mock"><span>© {year} {BUSINESS.legalName}. All photos are our own work.</span><p class="credit"><span>Created by</span> <a href="https://ekomedia.co.nz" rel="noopener" target="_blank"><img src="/img/eko-media-credit.webp" alt="Eko Media" width="450" height="260" loading="lazy" /></a></p></div>
 </footer>

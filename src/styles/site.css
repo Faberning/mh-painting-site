@@ -707,3 +707,8 @@ footer .soc{grid-column:auto;margin-top:16px;gap:.9rem}
 footer .credit{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:.82rem;color:var(--slate)}
 footer .credit a{display:inline-flex;border-radius:8px;overflow:hidden;line-height:0}
 footer .credit img{height:34px;width:auto;margin:0;display:block}
+
+/* credit moved into the bottom strip, far right */
+footer .mock{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .mock .credit{margin:0}
+footer .mock .credit img{height:30px}
