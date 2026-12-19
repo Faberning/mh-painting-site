@@ -638,7 +638,7 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
 .chero-panel .btn{margin-top:1.2em;margin-right:10px}
 @media(max-width:760px){
   .chero{display:block;min-height:0;padding:0;background:var(--paper)}
-  .chero-img{position:static;display:block;height:min(62svh,420px);object-position:80% 50%}
+  .chero-img{position:static;display:block;height:min(62svh,420px);object-position:50% 50%}
   .chero-panel{max-width:none;border-radius:0;box-shadow:none;margin-top:0;padding:24px var(--gut) 30px}
 }
 /* keep the header on a clean band above the photo */
