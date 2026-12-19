@@ -669,3 +669,5 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
 /* Contact reviews: three different reviews in one row (Nick Watson sits in the Max card) */
 .cbrev .revs{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.cbrev .revs{grid-template-columns:1fr}}
+/* Contact hero photo framing: keep the pendant light clear of the nav */
+@media(min-width:761px){.chero-img{object-position:50% 30%}}
