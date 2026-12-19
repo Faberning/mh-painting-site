@@ -610,3 +610,21 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
 .cta.pg{background:url(/img/motif-light.svg) center/cover no-repeat,var(--pool)}
 .faq{background:url(/img/motif-dark.svg) center/cover no-repeat,#E4EEF1}
 .ringrow{background:url(/img/motif-light.svg) center/cover no-repeat,var(--graphite)}
+
+/* Max trust block: small portrait, a house, a real client quote */
+.maxcard{position:relative;margin:clamp(22px,3vw,40px) 0 0;max-width:520px;background:rgba(255,255,255,.9);border-radius:14px;overflow:visible;box-shadow:0 30px 44px -28px rgba(10,50,56,.6);transform:rotate(-.6deg)}
+.mc-house{height:clamp(96px,11vw,128px);border-radius:14px 14px 0 0;overflow:hidden}
+.mc-house img{display:block;width:100%;height:100%;object-fit:cover}
+.mc-id{display:flex;align-items:center;gap:14px;padding:0 18px;margin-top:-30px;position:relative;flex-wrap:wrap}
+.mc-me{width:76px;height:76px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 2px var(--graphite),0 10px 18px -8px rgba(10,30,40,.6);background:var(--sky)}
+.mc-id div{display:grid;padding-top:34px}
+.mc-id b{font-family:var(--f-display);font-weight:800;font-stretch:90%;font-size:1.25rem;line-height:1.1}
+.mc-id span{font-size:.95rem;color:var(--slate)}
+.mc-dulux{display:block;margin:-6px 18px 18px;height:20px;width:auto}
+.maxcard blockquote{margin:14px 18px 0;padding-left:16px;border-left:4px solid var(--roller);position:relative}
+.maxcard blockquote p{font-size:1.08rem;line-height:1.45;margin:0;max-width:none}
+.maxcard cite{display:block;margin-top:.5em;font-style:normal;font-family:var(--f-display);font-weight:700;font-size:.95rem}
+.maxcard cite::before{content:"\2605\2605\2605\2605\2605";color:#F2B01E;margin-right:8px;letter-spacing:.08em;-webkit-text-stroke:.5px #1a2023}
+.maxcard .mc-line{margin:14px 18px 0;padding:12px 0 14px;border-top:1.5px dashed rgba(27,35,39,.35);font-size:.98rem;max-width:none;color:var(--graphite)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.maxcard{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}.maxcard:hover{transform:translateY(-8px) rotate(.3deg);box-shadow:0 38px 50px -26px rgba(10,50,56,.6)}}
+@media(max-width:860px){.maxcard{max-width:none}}
