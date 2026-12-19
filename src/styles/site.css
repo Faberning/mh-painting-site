@@ -691,3 +691,5 @@ footer .soc{grid-column:auto;margin-top:16px;gap:.9rem}
 .chero-plain .chero-panel{--pp:18px}
 @media(min-width:761px){.chero-r{justify-content:flex-end}.chero-plain .chero-panel{width:min(380px,100%)}.chero-plain .chero-panel p{width:auto;min-width:0}}
 @media(max-width:760px){.chero{min-height:0}}
+/* Our work hero: panel bottom left like Contact; crop lowered so the fireplace and shelves sit above it */
+.chero-plain .chero-img{object-position:50% 80%}
