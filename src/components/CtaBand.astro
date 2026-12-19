@@ -13,7 +13,7 @@ const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
       <p class="lede pr" data-pr style="color:var(--graphite);margin-bottom:1.4em">Send the job through, or call Max directly. You get a straight answer about approach, timing and what it takes to do it properly.</p>
       <div class="row">
         <a class="tel" href={tel}>{BUSINESS.phone}</a>
-        <a class="btn" href={`mailto:${BUSINESS.email}`} style="background:var(--graphite)">Email Max</a>
+        <a class="btn" href={form ? `#${id}-form` : "/contact/#quote"} style="background:var(--graphite)">Get in touch</a>
       </div>
     </div>
     {form && <div class="card"><QuoteForm id={id} source={source} scope={scope} /></div>}
