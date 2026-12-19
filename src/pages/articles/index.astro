@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { BUSINESS } from "../../consts";
 import { ld, webPage } from "../../schema";
-const desc = "Practical painting advice for north Auckland homeowners: Dulux Accredited, villas, roofs, coastal weather and when to repaint, from MH Painting.";
+const desc = "House painting advice for Auckland's North Shore to Mangawhai: repaint costs, moisture, coastal weather, roof painting and Dulux Accredited painters.";
 const items = [
   { href: BUSINESS.duluxPage, img: "t-entry", tag: "Guide", t: "What Dulux Accredited actually checks", d: "What a Dulux Accredited Painter has to have, what the accreditation doesn't cover, and how to find one in north Auckland." },
   { href: "/house-painters-millwater/", img: "t-rise", tag: "Suburb guide", t: "House painting in Millwater, for the first repaint", d: "Many Millwater homes are reaching their first exterior repaint. What we found under the paint on a Pioneer Rise house." },
@@ -12,8 +12,8 @@ const items = [
   { href: "/articles/6-signs-to-repaint-your-auckland-home-exterior/", img: "t-manly", tag: "Repaints", t: "6 signs it's time to repaint your home's exterior", d: "Auckland's UV, salt air and rain wear exterior paint down fast. Six clear signs it's time to repaint, and what each one is telling you." },
 ];
 ---
-<Base title="Painting Articles for North Auckland Homes" description={desc} path="/articles">
-  <section class="pagehead" aria-label="Articles"><h1>Articles</h1><p>Advice from the brush: plain, useful painting answers for north Auckland homes.</p></section>
+<Base title="House Painting Advice, North Shore to Mangawhai" description={desc} path="/articles">
+  <section class="pagehead" aria-label="Articles"><h1>House painting advice for North Shore to Mangawhai homes</h1><p>Repaint costs, moisture, coastal weather, roof painting and how to check a Dulux Accredited painter, answered plainly by Max Hindley and the team after {BUSINESS.experienceYears} years of quality work.</p></section>
   <section class="arts"><div class="wrap"><div class="acards">
     {items.map((a) => (
       <a class="acard" href={a.href}><div class="ai"><img src={`/img/${a.img}.webp`} alt="" loading="lazy" /><em>{a.tag}</em></div><div class="ab"><h3>{a.t}</h3><p>{a.d}</p></div></a>

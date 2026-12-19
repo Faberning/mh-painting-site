@@ -22,7 +22,7 @@ const faqSchema = {
 };
 ---
 <Base title="Auckland Painting FAQ: Cost, Quotes & Prep" description={desc} path="/faq">
-  <section class="pagehead"><h1>Painting FAQ</h1><p>Straight answers on cost, prep and timing, from {BUSINESS.owner} at {BUSINESS.name}. We cover {BUSINESS.coverageSummary}.</p></section>
+  <section class="pagehead"><h1>House painting costs, quotes and prep: your questions answered</h1><p>Straight answers on cost, prep and timing, from {BUSINESS.owner} at {BUSINESS.name}. We cover {BUSINESS.coverageSummary}.</p></section>
   <section class="faq"><div class="wrap">
     {FAQS.map((f) => (<details open><summary>{f.question}</summary><p>{f.answer}</p></details>))}
   </div></section>
