@@ -120,4 +120,15 @@ export const PROJECTS: Project[] = [
       "The west side of the house, which gets a lot of early sun, was in very bad condition. It needed some epoxy repairs, a lot of timber repairs, some replacement timber and a lot of sanding, especially on the windows, doors and frames.",
     ],
   },
+  {
+    slug: "199-anzac-villa",
+    title: "199 Anzac villa",
+    navTitle: "199 Anzac villa",
+    tag: "Roof repaint · Hillside villa",
+    meta: "Roof repaint of a hillside villa: faded green corrugated iron to dark charcoal, solar panels covered, edge protection all round. MH Painting.",
+    body: [
+      "A hillside villa with a faded green corrugated iron roof, repainted in dark charcoal in November. The solar panels were covered while we worked, and edge protection went all the way round the roof.",
+      "The before and after photos here are taken from the same spot, so you can compare the roof for yourself.",
+    ],
+  },
 ];

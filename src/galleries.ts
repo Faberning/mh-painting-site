@@ -7,6 +7,38 @@ export interface GalleryImage {
 }
 
 export const GALLERIES: Record<string, GalleryImage[]> = {
+  "199-anzac-villa": [
+    {
+      "src": "/projects/199-anzac-villa/01.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/02.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/03.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/04.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/05.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/06.jpg",
+      "width": 1600,
+      "height": 1200
+    }
+  ],
   "board-and-batten-warkworth": [
     {
       "src": "/projects/board-and-batten-warkworth/01.jpg",
