@@ -3,28 +3,29 @@ import { BUSINESS } from "../consts";
 const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
 const year = new Date().getFullYear();
 ---
-<footer class="site">
-  <div class="wrap frow">
-    <div>
-      <img class="footer-mark" src={BUSINESS.logo} alt="mh painting" width="68" height="40" />
-      <strong>{BUSINESS.legalName}</strong><br />
-      {BUSINESS.experienceYears}+ years' experience · Dulux Accredited · Fully insured
-      {/* Dulux Accredited badge — accreditation runs to Dec 2026; remove/refresh if it lapses. */}
-      <a href={BUSINESS.duluxPage}><img class="dulux-badge" src="/dulux-accredited.png" alt="Dulux Accredited Painter" width="375" height="40" /></a>
-    </div>
-    <div>
-      <a href={tel}>{BUSINESS.phone}</a> · <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a><br />
-      Serving {BUSINESS.coverageSummaryShort}.<br />
-      <a href="/faq/">FAQ</a>
-    </div>
-    <div>
-      <a href={BUSINESS.reviews.url}>★ {BUSINESS.reviews.rating} on Google ({BUSINESS.reviews.count} reviews)</a><br />
-      © {year} {BUSINESS.legalName}
-    </div>
+<footer>
+  <div>
+    <img src="/img/logo.png" alt="mh painting" width="700" height="123" />
+    <p>{BUSINESS.legalName}. Dulux Accredited, fully insured. Serving {BUSINESS.coverageSummaryShort}.</p>
+    <a href={BUSINESS.duluxPage}><img class="dxb" src="/img/dulux-accredited.png" alt="Dulux Accredited Painter" width="375" height="40" loading="lazy" /></a>
   </div>
-  <style>
-    /* Charcoal footer: the monochrome wordmark is inverted to white. */
-    .footer-mark { height: 40px; width: auto; display: block; margin-bottom: 14px; filter: brightness(0) invert(1); }
-    .dulux-badge { display: block; width: 210px; max-width: 100%; height: auto; margin-top: 16px; border-radius: 3px; }
-  </style>
+  <div>
+    <b>Contact</b>
+    <a href={tel}>{BUSINESS.phone}</a><br />
+    <span>{BUSINESS.email}</span>
+  </div>
+  <div>
+    <b>Explore</b>
+    <div class="flist"><a href="/projects/">Our work</a><a href="/articles/">Articles</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></div>
+  </div>
+  <div>
+    <b>On Google</b>
+    <a href={BUSINESS.reviews.url}>★ {BUSINESS.reviews.rating.toFixed(1)} from {BUSINESS.reviews.count} reviews</a>
+    <nav class="soc" aria-label="MH Painting on social media">
+      {BUSINESS.socials.filter((x) => x.url).map((x) => (
+        <a href={x.url} rel="noopener" target="_blank" aria-label={x.label} title={x.label}><img src={`/img/social/${x.key}.svg`} alt="" width="32" height="32" loading="lazy" /></a>
+      ))}
+    </nav>
+  </div>
+  <div class="mock"><span>© {year} {BUSINESS.legalName}. All photos are our own work.</span><p class="credit"><span>Created by</span> <a href="https://ekomedia.co.nz" rel="noopener" target="_blank"><img src="/img/eko-media-credit.webp" alt="Eko Media" width="450" height="260" loading="lazy" /></a></p></div>
 </footer>

@@ -1,15 +1,22 @@
 ---
-// Schema.astro — JSON-LD from consts. Only emits fields that have a real value,
-// so a pre-incorporation site never ships an empty phone/address or a claim that
-// isn't true (EKO §6 claims traceability).
+// Schema.astro: sitewide JSON-LD from consts. Only emits fields that have a real value,
+// so the site never ships an empty phone/address or a claim that isn't true (EKO §6).
+//
+// Deliberately NOT here:
+//  - Review / AggregateRating: Google ignores self-serving reviews on a LocalBusiness
+//    page, and the count must mirror GBP exactly. Reviews show on the page only.
+//  - Dulux accreditation carries NO dates or numbers: Freddie confirmed on 2026-12-18 that
+//    it has been renewed, but no renewal date or certificate number is on record.
+//    If it ever lapses, remove hasCredential below as well as the badge and Dulux page.
+//  - address / geo: service-area business, so areaServed carries the location signal.
 import { BUSINESS } from "../consts";
 
 const { schemaType, name, legalName, url, logo, phone, email, address, geo,
-        areaServed, priceRange, services, schemaServices, sameAs, tagline, alternateNames } = BUSINESS;
+        areaServed, priceRange, services, schemaServices, sameAs, tagline, alternateNames, owner,
+        experienceYears } = BUSINESS;
 
-// Cards + schema-only services (e.g. commercial painting): assert every real
-// service in the markup, even those without a card on the page.
 const allServices = [...services, ...(schemaServices ?? [])];
+const serviceId = (s, i) => `${url}/#service-${s.id ?? i}`;
 
 const hasAddr = address && (address.street || address.locality);
 const biz: Record<string, any> = {
@@ -17,13 +24,17 @@ const biz: Record<string, any> = {
   "@id": `${url}/#business`,
   name,
   url,
+  inLanguage: "en-NZ",
 };
 if (legalName) biz.legalName = legalName;
 if (alternateNames?.length) biz.alternateName = alternateNames;
-if (tagline) biz.description = tagline;
+biz.description = "Painters and plasterers for new builds, repaints and renovations, interior and exterior, across north Auckland from Takapuna to Mangawhai and out west to Kumeu, Westgate and Hobsonville.";
 if (phone) biz.telephone = phone;
 if (email) biz.email = email;
-if (logo) biz.image = `${url}${logo}`;
+if (logo) {
+  biz.image = `${url}${logo}`;
+  biz.logo = { "@type": "ImageObject", url: `${url}${logo}` };
+}
 if (priceRange) biz.priceRange = priceRange;
 if (hasAddr) biz.address = {
   "@type": "PostalAddress",
@@ -36,18 +47,70 @@ if (hasAddr) biz.address = {
 if (geo && geo.lat && geo.lng) biz.geo = { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng };
 if (areaServed?.length) biz.areaServed = areaServed.map((a) => ({ "@type": "Place", name: a }));
 if (sameAs?.length) biz.sameAs = sameAs;
+if (phone || email) biz.contactPoint = {
+  "@type": "ContactPoint",
+  contactType: "customer service",
+  ...(phone ? { telephone: phone } : {}),
+  ...(email ? { email } : {}),
+  areaServed: "NZ",
+  availableLanguage: "en",
+};
+// Max: owner and painter. Nothing about years in business (the company is new);
+// the nine years are his own on the tools and are stated on the pages, not here.
+if (owner) biz.employee = { "@id": `${url}/#max` };
+biz.knowsAbout = [
+  "Exterior house painting", "Interior house painting", "Weatherboard and villa repaints",
+  "Roof painting", "Plastering", "Preparing older homes for repainting", "Checking timber for moisture before painting",
+];
+biz.hasOfferCatalog = {
+  "@type": "OfferCatalog",
+  name: "Painting and plastering services",
+  itemListElement: allServices.map((s, i) => ({ "@type": "Offer", itemOffered: { "@id": serviceId(s, i) } })),
+};
+
+biz.hasCredential = {
+  "@type": "EducationalOccupationalCredential",
+  name: "Dulux Accredited Painter",
+  credentialCategory: "certification",
+  url: `${url}${BUSINESS.duluxPage}`,
+  recognizedBy: { "@type": "Organization", name: "Dulux", url: "https://www.dulux.co.nz/" },
+};
+
+const person: Record<string, any> = {
+  "@type": "Person",
+  "@id": `${url}/#max`,
+  name: owner,
+  jobTitle: "Owner and painter",
+  worksFor: { "@id": `${url}/#business` },
+  sameAs: sameAs.filter((u) => u.includes("linkedin.com")),
+};
+
+const site = {
+  "@type": "WebSite",
+  "@id": `${url}/#website`,
+  url,
+  name,
+  alternateName: alternateNames,
+  inLanguage: "en-NZ",
+  publisher: { "@id": `${url}/#business` },
+};
 
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
     biz,
+    person,
+    site,
+    // Services inherit the business's areaServed through `provider`, so the 30-odd
+    // places are not repeated on every node.
     ...allServices.map((s, i) => ({
       "@type": "Service",
-      "@id": `${url}/#service-${s.id ?? i}`,
+      "@id": serviceId(s, i),
+      serviceType: s.title,
       name: s.title,
       description: s.blurb,
       provider: { "@id": `${url}/#business` },
-      ...(areaServed?.length ? { areaServed: areaServed.map((a) => ({ "@type": "Place", name: a })) } : {}),
+      ...(s.href ? { url: `${url}${s.href}/` } : {}),
     })),
   ],
 };

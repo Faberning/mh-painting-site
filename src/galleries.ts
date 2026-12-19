@@ -7,6 +7,33 @@ export interface GalleryImage {
 }
 
 export const GALLERIES: Record<string, GalleryImage[]> = {
+  "199-anzac-villa": [
+    {
+      "src": "/projects/199-anzac-villa/01.jpg",
+      "width": 2000,
+      "height": 1123
+    },
+    {
+      "src": "/projects/199-anzac-villa/02.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/03.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/04.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/05.jpg",
+      "width": 1600,
+      "height": 1200
+    }
+  ],
   "board-and-batten-warkworth": [
     {
       "src": "/projects/board-and-batten-warkworth/01.jpg",
@@ -194,6 +221,23 @@ export const GALLERIES: Record<string, GalleryImage[]> = {
       "height": 1875
     }
   ],
+  "pioneer-rise-millwater": [
+    {
+      "src": "/projects/pioneer-rise-millwater/01.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/pioneer-rise-millwater/02.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/pioneer-rise-millwater/05.jpg",
+      "width": 1600,
+      "height": 1200
+    }
+  ],
   "sudima-hotel-mural": [
     {
       "src": "/projects/sudima-hotel-mural/01.jpg",
@@ -204,6 +248,55 @@ export const GALLERIES: Record<string, GalleryImage[]> = {
       "src": "/projects/sudima-hotel-mural/02.jpg",
       "width": 1500,
       "height": 2010
+    }
+  ],
+  "villa-roof-recoat": [
+    {
+      "src": "/projects/villa-roof-recoat/01.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/villa-roof-recoat/02.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/villa-roof-recoat/03.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/villa-roof-recoat/04.jpg",
+      "width": 1600,
+      "height": 1200
+    }
+  ],
+  "villa-tindalls-beach": [
+    {
+      "src": "/projects/villa-tindalls-beach/01.jpg",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "src": "/projects/villa-tindalls-beach/02.jpg",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "src": "/projects/villa-tindalls-beach/03.jpg",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "src": "/projects/villa-tindalls-beach/04.jpg",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "src": "/projects/villa-tindalls-beach/05.jpg",
+      "width": 1600,
+      "height": 1066
     }
   ],
   "waipu-bach": [

@@ -37,6 +37,25 @@ jobs:
           path: dist
           retention-days: 3
 
+  preview:
+    needs: check
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Stamp the commit so the preview can be checked at /build.txt
+        run: echo "${{ github.event.pull_request.head.sha }}" > dist/build.txt
+      - name: Deploy preview Worker (separate name, no domain, no secrets)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: b9b88e649d24b4071e3b4a9093205070  # Ekomediamarketing account (not secret)
+          command: deploy --config wrangler.preview.toml
+
   deploy:
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

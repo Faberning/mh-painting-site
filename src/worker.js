@@ -14,6 +14,8 @@
  * (or the key is set) sends just log and the form still succeeds.
  */
 
+import { INDEXING } from "./consts.ts";
+
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
 // From a verified SUBDOMAIN (keeps the root domain's deliverability clean).
@@ -48,7 +50,15 @@ export default {
     }
 
     // --- Everything else: static assets via the binding (never self-fetch) ---
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // Redesign hold: while INDEXING.open is false, tell crawlers not to index
+    // anything (belt and braces with the meta tag and robots.txt).
+    if (!INDEXING.open) {
+      const held = new Response(res.body, res);
+      held.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      return held;
+    }
+    return res;
   },
 };
 
@@ -85,8 +95,8 @@ async function handleLead(request, env, ctx) {
 async function notifyTeam(env, data) {
   const name = (data.name || "").trim();
   const email = (data.email || "").trim();
-  const phone = (data.phone || "").trim() || "—";
-  const message = (data.details || data.message || "").trim() || "—";
+  const phone = (data.phone || "").trim() || "Not given";
+  const message = (data.details || data.message || "").trim() || "Not given";
   const source = (data.source || "website").trim();
   const attr = data.attr && typeof data.attr === "object" ? data.attr : {};
   const how = Object.entries(attr)
@@ -113,7 +123,7 @@ ${message}
     to: TEAM_TO,
     bcc: TEAM_BCC,
     replyTo: email,
-    subject: `New enquiry from ${name} — mh painting`,
+    subject: `New enquiry from ${name} (mh painting)`,
     text,
   });
 }
@@ -127,7 +137,7 @@ async function autoresponder(env, data) {
   const text =
 `Hi ${name || "there"},
 
-Thanks for getting in touch with MH Painting — we've got your enquiry and Max will get back to you shortly, usually within a day.
+Thanks for getting in touch with MH Painting. We've got your enquiry and Max will get back to you shortly, usually within a day.
 
 If it's urgent, give us a call on 020 4076 7979.
 
@@ -139,7 +149,7 @@ MH Painting
   return sendEmail(env, {
     to: email,
     replyTo: TEAM_TO,
-    subject: "Thanks for your enquiry — mh painting",
+    subject: "Thanks for your enquiry (mh painting)",
     text,
   });
 }

@@ -1,9 +1,15 @@
 ---
+// Project case study, in the pencil-to-colour design. Copy comes from
+// projects.ts and the photo set from galleries.ts (one source each). The
+// second photo of each job starts as a pencil drawing and fills with colour
+// as it scrolls in, where we have a pencil version.
 import Base from "../../layouts/Base.astro";
-import Nav from "../../components/Nav.astro";
-import Footer from "../../components/Footer.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Ph from "../../components/Ph.astro";
+import { BUSINESS } from "../../consts";
 import { PROJECTS } from "../../projects";
 import { GALLERIES } from "../../galleries";
+import { existsSync } from "node:fs";
 
 export function getStaticPaths() {
   return PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -12,77 +18,51 @@ const { p } = Astro.props;
 const images = GALLERIES[p.slug] ?? [];
 const lead = images[0];
 const rest = images.slice(1);
+const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
+const r = BUSINESS.reviews;
+const pencilFor = (n: number) => existsSync(`public/img/p-${p.slug}-${n}-pencil.webp`) && existsSync(`public/img/p-${p.slug}-${n}.webp`)
+  ? { src: `/img/p-${p.slug}-${n}.webp`, pencil: `/img/p-${p.slug}-${n}-pencil.webp` } : null;
+const more = PROJECTS.filter((x) => x.slug !== p.slug).slice(0, 4);
+const intro = p.body[0];
+const restBody = p.body.slice(1);
 ---
 <Base title={p.navTitle} description={p.meta} path={`/projects/${p.slug}`}>
-  <Nav />
-  <main>
-    <section class="wrap prose">
-      <p><a class="back" href="/projects/">← All projects</a></p>
-      <p class="eyebrow">{p.tag}</p>
-      <h1>{p.title}</h1>
-
-      {lead && (
-        <figure class="lead-shot">
-          <img
-            src={lead.src}
-            width={lead.width}
-            height={lead.height}
-            loading="lazy"
-            alt={`${p.title} — photo 1`}
-            style={`aspect-ratio:${lead.width}/${lead.height}`}
-          />
-        </figure>
-      )}
-
-      {p.body.map((par) => (<p>{par}</p>))}
-      <div class="cta-row">
-        <a class="btn" href="/contact/">Get a quote for similar work</a>
+  <section class="pagehead">
+    <div class="pg2">
+      <div>
+        <p class="crumb"><a href="/projects/">Our work</a> · {p.tag}</p>
+        <h1 style="font-size:clamp(2.4rem,6vw,6rem)">{p.title}.</h1>
+        <p>{intro}</p>
+        <a class="btn" href="#contact" style="background:var(--graphite);color:#fff">Get a free quote</a>
+        <a class="btn" href={tel} style="background:var(--white);color:var(--graphite)">{BUSINESS.phone}</a>
       </div>
-    </section>
-
-    {rest.length > 0 && (
-      <section class="wrap gallery-section">
-        <div class="gallery">
-          {rest.map((img, i) => (
-            <figure class="shot">
-              <img
-                src={img.src}
-                width={img.width}
-                height={img.height}
-                loading="lazy"
-                alt={`${p.title} — photo ${i + 2}`}
-                style={`aspect-ratio:${img.width}/${img.height}`}
-              />
-            </figure>
-          ))}
-        </div>
-      </section>
-    )}
-  </main>
-  <Footer />
-  <style>
-    /* §9: object-fit: contain everywhere — never cover. Each box uses the
-       image's own aspect-ratio (set inline) so there is no crop and no
-       letterbox; width/height attrs prevent layout shift. */
-    /* Breathing room around the "quote for similar work" CTA. */
-    .prose .cta-row { margin-top: 38px; margin-bottom: 6px; }
-    .lead-shot { margin: 28px 0 34px; }
-    .lead-shot img {
-      width: 100%; height: auto; display: block;
-      object-fit: contain;
-      border: 1px solid var(--line); border-radius: 8px; background: #fff;
-    }
-    .gallery-section { padding-top: 0; }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
-    }
-    .gallery .shot { margin: 0; }
-    .gallery .shot img {
-      width: 100%; height: auto; display: block;
-      object-fit: contain;
-      border: 1px solid var(--line); border-radius: 8px; background: #fff;
-    }
-  </style>
+      {lead && <div class="pic"><img src={lead.src} alt={`${p.title}`} width={lead.width} height={lead.height} fetchpriority="high" /></div>}
+    </div>
+  </section>
+  <section class="proof">
+    <span class="dx"><img src="/img/dulux-accredited.png" alt="Dulux Accredited Painter" width="375" height="40" /></span>
+    <div class="f">Fully insured</div>
+    <div class="f">{r.rating.toFixed(1)} on Google<small>from {r.count} reviews</small></div>
+    <div class="f">{BUSINESS.experienceYears} years of quality work</div>
+  </section>
+  {restBody.length > 0 && (
+    <section class="band b2"><div class="cols"><h2 class="pr" data-pr>How we did it</h2><div class="pr" data-pr>{restBody.map((par) => <p>{par}</p>)}</div></div></section>
+  )}
+  {rest.length > 0 && (
+    <section class="gal"><div class="wrap"><div class="gl">
+      {rest.map((img, i) => {
+        const pe = i === 0 ? pencilFor(2) : null;
+        return pe
+          ? <Ph src={pe.src} pencil={pe.pencil} alt={`${p.title}, photo 2`} w={img.width} h={img.height} />
+          : <figure class="ph"><div class="box"><img src={img.src} alt={`${p.title}, photo ${i + 2}`} loading="lazy" width={img.width} height={img.height} /></div></figure>;
+      })}
+    </div></div></section>
+  )}
+  <section class="band b1"><div style="max-width:1500px;margin-inline:auto">
+    <h2 style="margin-bottom:.6em">More of our work</h2>
+    <div class="pcards">
+      {more.map((x) => <a href={`/projects/${x.slug}/`}><img src={`/img/p-${x.slug}-1.webp`} alt="" loading="lazy" /><span>{x.title}<small>{x.tag}</small></span></a>)}
+    </div>
+  </div></section>
+  <CtaBand source={`project-${p.slug}`} />
 </Base>

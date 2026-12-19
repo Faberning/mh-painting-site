@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { BUSINESS } from "../../consts";
+import { ld, webPage } from "../../schema";
+const desc = "House painting advice for Auckland's North Shore to Mangawhai: repaint costs, moisture, coastal weather, roof painting and Dulux Accredited painters.";
+const items = [
+  { href: BUSINESS.duluxPage, img: "t-entry", tag: "Guide", t: "What Dulux Accredited actually checks", d: "What a Dulux Accredited Painter has to have, what the accreditation doesn't cover, and how to find one in north Auckland." },
+  { href: "/house-painters-millwater/", img: "t-rise", tag: "Suburb guide", t: "House painting in Millwater, for the first repaint", d: "Many Millwater homes are reaching their first exterior repaint. What we found under the paint on a Pioneer Rise house." },
+  { href: "/house-painting-rodney/", img: "t-warkworth", tag: "Area guide", t: "House painting in Rodney: cost, coastal weather and moisture", d: "What a repaint costs, how to protect paint on the coast, and whether fresh paint can hide moisture." },
+  { href: "/roof-painting-auckland/", img: "t-roof-after", tag: "Roof guide", t: "Roof painting in north Auckland", d: "The right paint for your roof type, properly treated and coated. A premium finish that adds years back onto your roof." },
+  { href: "/articles/villa-painting-north-auckland/", img: "v-hero", tag: "Villas", t: "Villa painting in north Auckland: what to know", d: "Lead paint, moisture, washing, primer, cost and timing for older weatherboard villas, with a Tindalls Beach villa we repainted." },
+  { href: "/articles/6-signs-to-repaint-your-auckland-home-exterior/", img: "t-manly", tag: "Repaints", t: "6 signs it's time to repaint your home's exterior", d: "Auckland's UV, salt air and rain wear exterior paint down fast. Six clear signs it's time to repaint, and what each one is telling you." },
+];
+---
+<Base title="House Painting Advice, North Shore to Mangawhai" description={desc} path="/articles">
+  <section class="chero chero-plain chero-art" aria-label="Articles">
+    <img class="chero-img" src="/img/articles-hero.webp" alt="A hillside villa after a repaint, white weatherboards and verandah with a dark roof and solar panels" width="1520" height="688" fetchpriority="high" />
+    <div class="chero-panel">
+      <h1>House painting advice for North Shore to Mangawhai homes</h1>
+      <p>Repaint costs, moisture, coastal weather, roof painting and how to check a Dulux Accredited painter, answered plainly by Max Hindley and the team after {BUSINESS.experienceYears} years of quality work.</p>
+    </div>
+  </section>
+  <section class="arts"><div class="wrap"><div class="acards">
+    {items.map((a) => (
+      <a class="acard" href={a.href}><div class="ai"><img src={`/img/${a.img}.webp`} alt="" loading="lazy" /><em>{a.tag}</em></div><div class="ab"><h3>{a.t}</h3><p>{a.d}</p></div></a>
+    ))}
+  </div></div></section>
+  <CtaBand source="articles" />
+  <script type="application/ld+json" set:html={ld({ ...webPage({ path: "/articles/", name: "Painting articles", description: desc, type: "CollectionPage", crumbs: [{ name: "Articles", path: "/articles/" }] }), mainEntity: { "@type": "ItemList", itemListElement: items.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.t, url: `${BUSINESS.url}${a.href}` })) } })} />
+</Base>

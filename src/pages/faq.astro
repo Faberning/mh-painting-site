@@ -1,15 +1,15 @@
 ---
-// faq.astro — AI-citation legibility page (2026-07-16 brief), not a Google
-// rich-snippet play (Google dropped FAQ rich results for non gov/health
-// sites). Plain, fully-expanded Q&A text so crawlers read it directly, no
-// JS-gated accordion. Copy + schema both come from src/faq.ts — one source.
+// faq.astro — AI-citation legibility page (2026-07-16 brief). Plain,
+// fully-expanded Q&A so crawlers read it directly (details are open, no
+// JS-gated accordion). Copy + schema both come from src/faq.ts — one source.
 import Base from "../layouts/Base.astro";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
+import CtaBand from "../components/CtaBand.astro";
 import { BUSINESS } from "../consts";
 import { FAQS } from "../faq";
+import RelatedLinks from "../components/RelatedLinks.astro";
+import { ld, webPage } from "../schema";
 
-const desc = "Straight answers on Auckland painting costs, prep, coastal repaint timing and hiring a painter — from MH Painting.";
+const desc = "What an exterior repaint costs, what a quote should include, scaffolding, moisture, lead and asbestos, and where we work. Answers from MH Painting.";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -21,37 +21,13 @@ const faqSchema = {
   })),
 };
 ---
-<Base title="FAQ" description={desc} path="/faq">
-  <Nav />
-  <main>
-    <section class="wrap prose">
-      <p class="eyebrow">Questions we get asked</p>
-      <h1>Frequently asked questions.</h1>
-      <p class="lead">Straight answers on cost, prep and timing — from {BUSINESS.owner} at {BUSINESS.name}.</p>
-      <p class="area-note">We cover {BUSINESS.coverageSummary}.</p>
-
-      <div class="faq-list">
-        {FAQS.map((f) => (
-          <div class="faq-item">
-            <h2>{f.question}</h2>
-            <p>{f.answer}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="cta-row">
-        <a class="btn" href="/contact/">Get a free quote</a>
-      </div>
-    </section>
-  </main>
-  <Footer />
+<Base title="Auckland Painting FAQ: Cost, Quotes & Prep" description={desc} path="/faq">
+  <section class="pagehead"><h1 class="long">House painting costs, quotes and prep: your questions answered</h1><p>Straight answers on cost, prep and timing, from {BUSINESS.owner} at {BUSINESS.name}. We cover {BUSINESS.coverageSummary}.</p></section>
+  <section class="faq"><div class="wrap">
+    {FAQS.map((f) => (<details open><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+  </div></section>
+  <RelatedLinks items={[{"href":"/house-painting-rodney/","label":"House painting in Rodney, Warkworth and Matakana","note":"Cost, coastal weather and whether fresh paint hides moisture."},{"href":"/roof-painting-auckland/","label":"Roof painting in Auckland","note":"Long-run steel, corrugated iron, concrete tile and Decramastic."},{"href":"/dulux-accredited-painter-auckland/","label":"How to check a painter: what Dulux Accredited covers","note":"What the accreditation checks and what it does not."},{"href":"/articles/6-signs-to-repaint-your-auckland-home-exterior/","label":"6 signs it's time to repaint your exterior","note":"Chalking, peeling, cracks, mould, rot and how long paint lasts."}]} />
+  <CtaBand source="faq" />
+  <script type="application/ld+json" set:html={ld(webPage({ path: "/faq/", name: "Painting FAQ", description: desc, type: "WebPage", crumbs: [{ name: "FAQ", path: "/faq/" }] }))} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <style>
-    .area-note { color: var(--inkSoft); font-size: 15px; margin-top: -4px; }
-    .faq-list { margin-top: 12px; }
-    .faq-item { padding: 26px 0; border-bottom: 1px solid var(--line); }
-    .faq-item:first-child { padding-top: 0; }
-    .faq-item h2 { font-size: clamp(19px, 2.2vw, 23px); margin-bottom: 10px; }
-    .faq-item p { font-size: 15.5px; color: var(--inkSoft); line-height: 1.65; max-width: 70ch; }
-  </style>
 </Base>

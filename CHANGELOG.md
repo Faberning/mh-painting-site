@@ -1,5 +1,19 @@
 # Changelog — MH Painting site
 
+## Unreleased — redesign "pencil to colour" (draft PR, NOT live, NOT indexed)
+- Whole site rebuilt in the approved mock-up style: pencil drawings that fill with colour as they scroll in
+  (src/styles/site.css + public/js/site.js), big sticky heroes on home and villa, coloured bands, service panels.
+- Every article now has the same top: heading, intro, one photo, then the trust block straight underneath
+  (photo, Google reviews, service-area tiles Takapuna to Mangawhai and west to Kumeu/Westgate/Hobsonville, phone,
+  short form). Components: ArticleTop, TrustBlock. The old OpenStreetMap map is gone.
+- Short enquiry form (QuoteForm) on every page including home; posts to the existing /api/lead.
+- Header has Email and Call buttons (max@mhpainting.co, 020 4076 7979).
+- "Blog" is now "Articles": /articles/ and /articles/6-signs-... with 301s from /blog/ in public/_redirects.
+- Villa page (from draft PR #19) is included; its photo-permission item is still open.
+- INDEXING hold in src/consts.ts: noindex meta on every page, X-Robots-Tag header from the Worker, robots.txt
+  disallows everything, no sitemap generated. Flip `INDEXING.open` to true when the GEO rings are complete.
+- scripts/check.mjs knows about the hold, and fails if the same photo appears twice on a page.
+
 ## mh-0.1.0 — June 2026 (first build, off Squarespace)
 - Cloned from jabu-build-kit 1.0.0; engine (Base, Schema, worker, gate, robots) untouched.
 - consts.ts configured for MH Painting. Decisions locked: areaServed-only (no address/geo
