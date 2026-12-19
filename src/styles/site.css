@@ -695,3 +695,5 @@ footer .soc{grid-column:auto;margin-top:16px;gap:.9rem}
 .chero-plain .chero-img{object-position:50% 0%}
 .pagehead h1.long{font-size:clamp(2rem,4.4vw,4.2rem);max-width:22ch;line-height:1.02}
 .pagehead h1.long + p{max-width:60ch}
+.pg2 .pic.picwide{grid-column:1/-1;transform:none;margin-top:8px}
+.pg2:has(.picwide){grid-template-columns:1fr}
