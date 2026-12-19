@@ -16,17 +16,16 @@ const year = new Date().getFullYear();
   </div>
   <div>
     <b>Explore</b>
-    <a href="/projects/">Our work</a> · <a href="/articles/">Articles</a><br />
-    <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a>
+    <div class="flist"><a href="/projects/">Our work</a><a href="/articles/">Articles</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></div>
   </div>
   <div>
     <b>On Google</b>
     <a href={BUSINESS.reviews.url}>★ {BUSINESS.reviews.rating.toFixed(1)} from {BUSINESS.reviews.count} reviews</a>
+    <nav class="soc" aria-label="MH Painting on social media">
+      {BUSINESS.socials.filter((x) => x.url).map((x) => (
+        <a href={x.url} rel="noopener" target="_blank" aria-label={x.label} title={x.label}><img src={`/img/social/${x.key}.svg`} alt="" width="32" height="32" loading="lazy" /></a>
+      ))}
+    </nav>
   </div>
-  <nav class="soc" aria-label="MH Painting on social media">
-    {BUSINESS.socials.filter((x) => x.url).map((x) => (
-      <a href={x.url} rel="noopener" target="_blank" aria-label={x.label} title={x.label}><img src={`/img/social/${x.key}.svg`} alt="" width="32" height="32" loading="lazy" /></a>
-    ))}
-  </nav>
   <p class="mock">© {year} {BUSINESS.legalName}. All photos are our own work.</p>
 </footer>

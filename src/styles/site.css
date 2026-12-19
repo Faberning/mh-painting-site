@@ -681,3 +681,8 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
 .mc-me{flex:none}
 @media(max-width:560px){.mc-id{gap:10px}.mc-id span{font-size:.88rem}}
 .mc-call small{white-space:nowrap}
+/* Footer: Explore as a list, socials sit under the Google block */
+footer .flist{display:grid;gap:.45em;justify-items:start}
+footer .flist a{display:inline-block}
+footer>div:nth-child(3),footer>div:nth-child(4){padding-top:0}
+footer .soc{grid-column:auto;margin-top:16px;gap:.9rem}
