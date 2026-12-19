@@ -47,6 +47,8 @@ jobs:
         with:
           name: dist
           path: dist
+      - name: Stamp the commit so the preview can be checked at /build.txt
+        run: echo "${{ github.event.pull_request.head.sha }}" > dist/build.txt
       - name: Deploy preview Worker (separate name, no domain, no secrets)
         uses: cloudflare/wrangler-action@v3
         with:
