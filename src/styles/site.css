@@ -645,3 +645,10 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
 .chero{background:var(--sky);padding-top:calc(78px + clamp(0px,1vw,10px))}
 .chero-img{top:78px;height:calc(100% - 78px)}
 @media(max-width:760px){.chero{padding-top:74px}.chero-img{top:auto;height:min(58svh,400px)}}
+/* Contact hero panel: half the footprint */
+.chero{min-height:clamp(420px,80svh,780px)}
+.chero-panel{max-width:min(400px,100%);padding:clamp(14px,1.6vw,22px);border-radius:12px}
+.chero-panel h1{font-size:clamp(1.9rem,3vw,2.7rem);line-height:1}
+.chero-panel p{margin-top:.5em;font-size:.95rem;line-height:1.4;max-width:none}
+.chero-panel .btn{margin-top:.8em;margin-right:8px;min-height:40px;padding:0 1.1em;font-size:.9rem}
+@media(max-width:760px){.chero-panel{max-width:none;padding:16px var(--gut) 20px}.chero-panel h1{font-size:2rem}.chero-panel .btn{min-height:44px}}
