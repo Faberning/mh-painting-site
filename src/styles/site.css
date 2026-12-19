@@ -34,7 +34,7 @@ p{max-width:62ch;text-wrap:pretty}
 .paintbar i{display:block;height:100%;width:100%;background:var(--roller);transform-origin:left;transform:scaleX(var(--pg,0))}
 
 /* nav */
-.nav{position:fixed;inset:4px 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut);transition:background .3s,backdrop-filter .3s,box-shadow .3s,transform .35s cubic-bezier(.23,1,.32,1)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--gut) 12px;transition:background .3s,backdrop-filter .3s,box-shadow .3s,transform .35s cubic-bezier(.23,1,.32,1)}
 .nav.away{transform:translateY(-120%)}
 .nav.solid{background:#EFF2F1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(27,35,39,.12)}
 .nav .logo img{height:clamp(30px,3.4vw,44px);width:auto}
@@ -642,8 +642,8 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
   .chero-panel{max-width:none;border-radius:0;box-shadow:none;margin-top:0;padding:24px var(--gut) 30px}
 }
 /* keep the header on a clean band above the photo */
-.chero{background:var(--sky);padding-top:calc(78px + clamp(0px,1vw,10px))}
-.chero-img{top:78px;height:calc(100% - 78px)}
+.chero{background:var(--sky);padding-top:calc(72px + clamp(0px,1vw,10px))}
+.chero-img{top:72px;height:calc(100% - 72px)}
 @media(max-width:760px){.chero{padding-top:74px}.chero-img{top:auto;height:min(58svh,400px)}}
 /* Contact hero panel: half the footprint */
 .chero{min-height:clamp(420px,80svh,780px)}
