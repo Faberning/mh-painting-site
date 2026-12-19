@@ -697,4 +697,8 @@ footer .soc{grid-column:auto;margin-top:16px;gap:.9rem}
 .pagehead h1.long + p{max-width:60ch}
 .pg2 .pic.picwide{grid-column:1/-1;transform:none;margin-top:8px}
 .pg2:has(.picwide){grid-template-columns:1fr}
-@media(max-width:760px){.chero-art .chero-img{object-position:28% 50%}}
+
+
+/* Articles hero: the whole house, cut just below the bottom step, panel over the sky */
+@media(min-width:761px){.chero-art{min-height:0;height:calc(72px + 44.87vw);align-items:flex-start;padding-top:calc(72px + 22px);padding-bottom:0}.chero-art .chero-img{object-position:50% 100%}}
+@media(max-width:760px){.chero-art .chero-img{height:auto;object-position:50% 50%}}
