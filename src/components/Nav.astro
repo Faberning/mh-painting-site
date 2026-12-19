@@ -2,7 +2,7 @@
 import { BUSINESS } from "../consts";
 const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
 ---
-<header class="nav" id="nav">
+<header class={Astro.url.pathname === "/" ? "nav" : "nav solid"} id="nav">
   <a class="logo" href="/" aria-label="mh painting, home"><img src="/img/logo.png" alt="mh painting" width="700" height="123" /></a>
   <nav aria-label="Main">
     <ul>

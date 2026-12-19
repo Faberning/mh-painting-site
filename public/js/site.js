@@ -29,7 +29,7 @@
     var y=window.scrollY, H=vh();
     var max=document.documentElement.scrollHeight-H;
     bar.style.setProperty('--pg',max>0?(y/max):0);
-    nav.classList.toggle('solid',y>H*.5);
+    nav.classList.toggle('solid',!document.querySelector('.hero')||y>H*.5);
     var dy=y-(window.__ly||0);if(Math.abs(dy)>6){nav.classList.toggle('away',dy>0&&y>H*.3&&!nav.contains(document.activeElement));window.__ly=y}
     if(y<H*.1)nav.classList.remove('away');
     if(!rm){
