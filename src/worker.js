@@ -95,8 +95,8 @@ async function handleLead(request, env, ctx) {
 async function notifyTeam(env, data) {
   const name = (data.name || "").trim();
   const email = (data.email || "").trim();
-  const phone = (data.phone || "").trim() || "—";
-  const message = (data.details || data.message || "").trim() || "—";
+  const phone = (data.phone || "").trim() || "Not given";
+  const message = (data.details || data.message || "").trim() || "Not given";
   const source = (data.source || "website").trim();
   const attr = data.attr && typeof data.attr === "object" ? data.attr : {};
   const how = Object.entries(attr)
@@ -123,7 +123,7 @@ ${message}
     to: TEAM_TO,
     bcc: TEAM_BCC,
     replyTo: email,
-    subject: `New enquiry from ${name} — mh painting`,
+    subject: `New enquiry from ${name} (mh painting)`,
     text,
   });
 }
@@ -137,7 +137,7 @@ async function autoresponder(env, data) {
   const text =
 `Hi ${name || "there"},
 
-Thanks for getting in touch with MH Painting — we've got your enquiry and Max will get back to you shortly, usually within a day.
+Thanks for getting in touch with MH Painting. We've got your enquiry and Max will get back to you shortly, usually within a day.
 
 If it's urgent, give us a call on 020 4076 7979.
 
@@ -149,7 +149,7 @@ MH Painting
   return sendEmail(env, {
     to: email,
     replyTo: TEAM_TO,
-    subject: "Thanks for your enquiry — mh painting",
+    subject: "Thanks for your enquiry (mh painting)",
     text,
   });
 }

@@ -19,7 +19,7 @@ export const BUSINESS = {
   legalName: "MH Painting Limited",
   nzbn: "9429048898102",
   owner: "Max Hindley",
-  tagline: "New builds, repaints and plastering — north Auckland",
+  tagline: "New builds, repaints and plastering in north Auckland",
   // Leads with the registered name so the exact brand query ("mh painting limited") matches the home page.
   seoTitle: "MH Painting Limited | Painters & Plasterers, North Auckland", // home <title> (<=65)
   // Every spelling of the business name people search for (schema alternateName).
@@ -136,15 +136,15 @@ export const BUSINESS = {
   services: [
     { title: "New build interiors",  icon: "icon-house.png",    blurb: "New build interiors require speed and flexibility without sacrificing quality. We prep thoroughly, then spray-finish everything except the final coat on the walls, which we cut and roll to perfection." },
     { title: "New build exteriors",  icon: "icon-roller.png",   blurb: "With ever-changing manufacturer specs, it's important to stay up to date so you never run the risk of voiding the cladding warranty. We carry out the tailored process from prep to final coat with speed and precision." },
-    { title: "Repaint interiors",    icon: "icon-interior.png", blurb: "When repainting the interior of a home, we assess the condition and select the correct preparation and system for excellent adhesion and finish. Once we start, we treat your home like it's our own — tidy and respectful, every step of the way." },
-    { title: "Repaint exteriors",    icon: "icon-brush.png",    blurb: "Repainting exteriors starts with proper prep — washed, scraped, sanded, filled and primed, depending on what the surface needs. The right system is then applied for excellent adhesion and a finish that stands up to New Zealand's harsh weather." },
-    { title: "Plastering",           icon: "icon-trowel.png",   blurb: "A quality paint job starts with quality plastering. New builds get three coats to all joins and screws, sanded back and light-checked. Older homes get cracks dug out, re-taped and plastered properly so they stay gone — kept tidy every step of the way." },
-    { title: "Roof painting",        icon: "icon-roof.png",     href: "/roof-painting-auckland", id: "roof-painting", blurb: "The right paint for your roof type makes all the difference. Properly treated, properly coated and built to handle New Zealand's harsh weather — a premium finish that adds years back onto your roof." },
+    { title: "Repaint interiors",    icon: "icon-interior.png", blurb: "When repainting the interior of a home, we assess the condition and select the correct preparation and system for excellent adhesion and finish. Once we start, we treat your home like it's our own, tidy and respectful, every step of the way." },
+    { title: "Repaint exteriors",    icon: "icon-brush.png",    blurb: "Repainting exteriors starts with proper prep: washed, scraped, sanded, filled and primed, depending on what the surface needs. The right system is then applied for excellent adhesion and a finish that stands up to New Zealand's harsh weather." },
+    { title: "Plastering",           icon: "icon-trowel.png",   blurb: "A quality paint job starts with quality plastering. New builds get three coats to all joins and screws, sanded back and light-checked. Older homes get cracks dug out, re-taped and plastered properly so they stay gone, and the site is kept tidy every step of the way." },
+    { title: "Roof painting",        icon: "icon-roof.png",     href: "/roof-painting-auckland", id: "roof-painting", blurb: "The right paint for your roof type makes all the difference. Properly treated, properly coated and built to handle New Zealand's harsh weather: a premium finish that adds years back onto your roof." },
   ],
 
   // Services asserted in schema only — real & offered, but no service card (Max's call).
   schemaServices: [
-    { title: "Commercial painting", blurb: "Commercial painting for builders and businesses across Auckland and Northland — interiors and exteriors prepped and finished to the same standard as our residential work." },
+    { title: "Commercial painting", blurb: "Commercial painting for builders and businesses across Auckland and Northland. Interiors and exteriors are prepped and finished to the same standard as our residential work." },
   ],
 
   // Roof substrates Max paints — confirmed by Freddie 2026-07-16, feeds the
@@ -184,7 +184,7 @@ export const BUSINESS = {
         text: "I am a repeat customer, and value Max's professionalism, trustworthiness, and for consistently doing a great job at a good price." },
     ],
   },
-  offer: "Free house wash with every full exterior repaint — through our partner So Clean.",
+  offer: "Free house wash with every full exterior repaint, through our partner So Clean.",
 
   // --- Entity graph (sameAs) — review write-link is a CTA, not a profile.
   // Instagram intentionally absent until the account exists (no placeholder links).
