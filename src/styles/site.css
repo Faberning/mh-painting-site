@@ -603,3 +603,10 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
 .cbrev .revs{text-align:left}
 .cbrev .leave{margin-top:1.6em;max-width:none}
 .cbform{background:url(/img/motif-dark.svg) center/cover no-repeat,linear-gradient(180deg,#f3e9cf 0%,#EEF3F1 100%)}
+
+/* motif on the service panels (they use --c, so the first pass missed them) and the remaining flat blocks */
+.pan{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--c)}
+.pan.wh{background:url(/img/motif-light.svg) center/cover no-repeat,var(--c)}
+.cta.pg{background:url(/img/motif-light.svg) center/cover no-repeat,var(--pool)}
+.faq{background:url(/img/motif-dark.svg) center/cover no-repeat,#E4EEF1}
+.ringrow{background:url(/img/motif-light.svg) center/cover no-repeat,var(--graphite)}
