@@ -14,7 +14,13 @@ const items = [
 ];
 ---
 <Base title="House Painting Advice, North Shore to Mangawhai" description={desc} path="/articles">
-  <section class="pagehead" aria-label="Articles"><h1 class="long">House painting advice for North Shore to Mangawhai homes</h1><p>Repaint costs, moisture, coastal weather, roof painting and how to check a Dulux Accredited painter, answered plainly by Max Hindley and the team after {BUSINESS.experienceYears} years of quality work.</p></section>
+  <section class="chero chero-plain chero-art" aria-label="Articles">
+    <img class="chero-img" src="/img/articles-hero.webp" alt="A hillside villa after a repaint, white weatherboards and verandah with a dark roof and solar panels" width="1520" height="688" fetchpriority="high" />
+    <div class="chero-panel">
+      <h1>House painting advice for North Shore to Mangawhai homes</h1>
+      <p>Repaint costs, moisture, coastal weather, roof painting and how to check a Dulux Accredited painter, answered plainly by Max Hindley and the team after {BUSINESS.experienceYears} years of quality work.</p>
+    </div>
+  </section>
   <section class="arts"><div class="wrap"><div class="acards">
     {items.map((a) => (
       <a class="acard" href={a.href}><div class="ai"><img src={`/img/${a.img}.webp`} alt="" loading="lazy" /><em>{a.tag}</em></div><div class="ab"><h3>{a.t}</h3><p>{a.d}</p></div></a>
