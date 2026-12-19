@@ -10,8 +10,8 @@ export const GALLERIES: Record<string, GalleryImage[]> = {
   "199-anzac-villa": [
     {
       "src": "/projects/199-anzac-villa/01.jpg",
-      "width": 1600,
-      "height": 1200
+      "width": 2000,
+      "height": 1124
     },
     {
       "src": "/projects/199-anzac-villa/02.jpg",
@@ -35,6 +35,26 @@ export const GALLERIES: Record<string, GalleryImage[]> = {
     },
     {
       "src": "/projects/199-anzac-villa/06.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/07.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/08.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/09.jpg",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/projects/199-anzac-villa/10.jpg",
       "width": 1600,
       "height": 1200
     }

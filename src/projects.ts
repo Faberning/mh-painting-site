@@ -124,11 +124,11 @@ export const PROJECTS: Project[] = [
     slug: "199-anzac-villa",
     title: "199 Anzac villa",
     navTitle: "199 Anzac villa",
-    tag: "Roof repaint · Hillside villa",
-    meta: "Roof repaint of a hillside villa: faded green corrugated iron to dark charcoal, solar panels covered, edge protection all round. MH Painting.",
+    tag: "Repaint · Hillside villa",
+    meta: "Hillside villa repaint: green corrugated roof to dark charcoal, weatherboards and verandah repainted white. Before and after photos by MH Painting.",
     body: [
       "A hillside villa with a faded green corrugated iron roof, repainted in dark charcoal in November. The solar panels were covered while we worked, and edge protection went all the way round the roof.",
-      "The before and after photos here are taken from the same spot, so you can compare the roof for yourself.",
+      "The house itself was repainted next, finishing in December: weatherboards, verandah, windows and trim, now in white. The before and after photos here are taken from the same spots, so you can compare for yourself.",
     ],
   },
 ];
