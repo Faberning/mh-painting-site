@@ -4,7 +4,7 @@ import CtaBand from "../../components/CtaBand.astro";
 import Ph from "../../components/Ph.astro";
 import { PROJECTS } from "../../projects";
 import { BUSINESS } from "../../consts";
-const desc = `Exterior and interior painters across Auckland's North Shore and Rodney. Roof painting, plastering, Dulux Accredited. ${BUSINESS.experienceYears} years of quality work.`;
+const desc = "House painters across Auckland's North Shore, Hibiscus Coast and Rodney. Exterior, interior, new builds, roof painting, plastering. Dulux Accredited.";
 const grid = [
   { cls: "p1", img: "manly", alt: "Little Manly cliff house repainted pale blue, exterior", t: "Little Manly cliff house", c: "Repainted inside and out. Just purchased and not yet moved into, so the doors were sprayed for the best possible finish." },
   { cls: "p2", img: "p-mangawhai-estuary-new-build-2", alt: "Mangawhai estuary new build entrance with black cladding and palms", t: "Mangawhai estuary new build", c: "Vertical cedar and hardwood painted black, with the brickwork bagged and skimmed." },
@@ -14,12 +14,12 @@ const grid = [
   { cls: "p6", img: "rise", alt: "Millwater two-storey home with a pool", t: "Millwater", c: "Exterior repaint of a two-storey home." },
 ];
 ---
-<Base title="Painting Projects, North Shore to Mangawhai" description={desc} path="/projects">
+<Base title="House Painting Projects, North Shore to Mangawhai" description={desc} path="/projects">
   <section class="chero chero-r chero-plain" aria-label="Our work">
     <img class="chero-img" src="/img/projects-hero.webp" alt="A freshly painted open-plan living room with a timber beam, fireplace and shelves" width="2200" height="1467" fetchpriority="high" />
     <div class="chero-panel">
-      <h1>Recent painting jobs, North Shore to Mangawhai</h1>
-      <p>Exterior and interior repaints, new builds, roof painting and plastering from Dulux Accredited painters with {BUSINESS.experienceYears} years of quality work. Open a job to see what was done.</p>
+      <h1>Recent house painting jobs, North Shore to Mangawhai</h1>
+      <p>Exterior and interior repaints, new builds, roof painting and plastering across Auckland's North Shore, Hibiscus Coast and Rodney, from Dulux Accredited painters with {BUSINESS.experienceYears} years of quality work. Open a job to see what was done.</p>
     </div>
   </section>
   <section class="gal"><div class="wrap"><div class="grid">
