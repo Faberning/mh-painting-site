@@ -666,3 +666,6 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
   .chero-panel .btn{min-height:44px;font-size:.9rem}
 }
 @media(min-width:761px){.chero-panel p{width:0;min-width:100%}}
+/* Contact reviews: three different reviews in one row (Nick Watson sits in the Max card) */
+.cbrev .revs{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.cbrev .revs{grid-template-columns:1fr}}

@@ -24,7 +24,7 @@ const desc = "Get a free quote from MH Painting for new builds and repaints acro
     <div class="bigstars" role="img" aria-label={`${r.rating.toFixed(1)} out of 5 stars`}>{[0,1,2,3,4].map(() => <span>★</span>)}</div>
     <p class="bigscore"><b>{r.rating.toFixed(1)}</b> on Google from {r.count} reviews</p>
     <div class="revs">
-      {r.featured.map((x) => (<div class="rev"><div class="st" aria-label={`${x.stars} out of 5 stars`}>{"★".repeat(x.stars)}</div><p>{x.text}</p><b>{x.name}</b><small>Google review</small></div>))}
+      {r.featured.filter((x) => x.name !== "Nick Watson").map((x) => (<div class="rev"><div class="st" aria-label={`${x.stars} out of 5 stars`}>{"★".repeat(x.stars)}</div><p>{x.text}</p><b>{x.name}</b><small>Google review</small></div>))}
     </div>
     <p class="leave"><a href={r.url} target="_blank" rel="noopener noreferrer">Leave a review on Google →</a></p>
   </div></section>
