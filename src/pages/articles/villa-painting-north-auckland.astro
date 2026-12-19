@@ -1,0 +1,68 @@
+---
+// Villa painting article (Freddie, 2026-12-19: "a full article GEO lever for villa
+// painting"). Built from the closed PR #19 villa page content. Ring (video, GBP,
+// LinkedIn, Facebook) is HELD until Freddie lifts his earlier "no ring" ruling.
+// Facts: Tindalls Beach job facts come from consts.tindalls (Freddie, relaying Max).
+// Wash and primer statements follow BRANZ and Dulux pages only (see VILLA_FAQS).
+// TODO(pubDate): set a real publish date before cutover.
+import Base from "../../layouts/Base.astro";
+import ArticleTop from "../../components/ArticleTop.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import RingLinks from "../../components/RingLinks.astro";
+import RelatedLinks from "../../components/RelatedLinks.astro";
+import { BUSINESS } from "../../consts";
+import { VILLA_FAQS } from "../../faq";
+import { ld, webPage, article, faqPage } from "../../schema";
+const path = "/articles/villa-painting-north-auckland/";
+const title = "Villa Painting in North Auckland: What to Know";
+const desc = "Repainting an older villa in north Auckland: lead paint, moisture, washing, primer, cost and timing, with a Tindalls Beach villa we repainted.";
+---
+<Base title={title} description={desc} path="/articles/villa-painting-north-auckland">
+  <ArticleTop
+    h1="Villa painting in north Auckland: what to know before you repaint"
+    intro="Lead paint, moisture, washing, primer, cost and timing for older weatherboard villas, with a Tindalls Beach villa we repainted this year."
+    byline="By Max Hindley · MH Painting"
+    eyebrow="Villas"
+    pic="/img/v-hero.webp" picAlt="Tindalls Beach villa after a repaint, pale blue weatherboards with white fretwork and a charcoal roof"
+    trustImage="/img/t-vaerial.webp" trustAlt="Aerial view of the repainted Tindalls Beach villa with the Hauraki Gulf behind it"
+    source="article-villa" />
+  <div class="art-body">
+    <p>Villas are won or lost on the detail: fretwork, brackets, sash windows and the lines where colours meet. That is where careful prep and a steady hand show, and it is why we look at an older home properly before we quote it. Here are the questions villa owners ask us most, with the sources where a claim needs one.</p>
+
+    <h2>A villa we repainted at Tindalls Beach</h2>
+    <p>This bay-front villa on the Whangaparāoa Peninsula was repainted inside and out this year in Dulux paints, with all the prep done properly. {BUSINESS.tindalls.summary}</p>
+    <p>See the full set of photos on the <a href="/projects/villa-tindalls-beach/">Tindalls Beach villa project page</a>.</p>
+
+    <h2>Lead paint</h2>
+    <p>WorkSafe's guidance is to presume paintwork on a building from before 1980 is lead-based unless records or testing show otherwise. Lead in old paint is not automatically a danger, and WorkSafe says removing it is likely to cause more exposure than leaving it in place. If the old paint is in good condition it can be overcoated. If it is flaking or damaged it has to come off, with dust and debris controlled. {BUSINESS.testing} <a href="https://www.worksafe.govt.nz/topic-and-industry/hazardous-substances/guidance/substances/managing-lead-based-paint/" rel="noopener" target="_blank">WorkSafe: managing lead-based paint</a>.</p>
+
+    <h2>Moisture comes before paint</h2>
+    <p>Fresh paint can hide a moisture problem rather than fix it. Before painting an older weatherboard house we check with {BUSINESS.moistureChecks}. {BUSINESS.moistureResponse}</p>
+
+    <h2>Prep is most of the job</h2>
+    <p>Repainting a villa exterior starts with prep: washed, scraped, sanded, filled and primed, depending on what each surface needs. On the Tindalls Beach villa the west side took the most work, with timber repairs, some replaced boards, epoxy repairs and heavy sanding around the windows, doors and frames. The wash and primer answers below stick to what BRANZ and Dulux say.</p>
+
+    <h2>Before and after on a hillside villa</h2>
+    <p>Here is another villa we repainted, shown from the same spot before and after. See more on the <a href="/projects/199-anzac-villa/">199 Anzac villa project page</a>.</p>
+    <div class="ba" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.2em 0">
+      <figure style="margin:0"><img src="/projects/199-anzac-villa/02.jpg" alt="Hillside villa before the repaint, with scaffolding up and cream weatherboards" width="1600" height="1200" loading="lazy" style="width:100%;height:auto" /><figcaption>Before</figcaption></figure>
+      <figure style="margin:0"><img src="/projects/199-anzac-villa/03.jpg" alt="The same hillside villa after the repaint, with white weatherboards, verandah and balustrade" width="1600" height="1200" loading="lazy" style="width:100%;height:auto" /><figcaption>After</figcaption></figure>
+    </div>
+
+    <h2>What a villa repaint costs</h2>
+    <p>Max's typical exterior repaint comes to {BUSINESS.typicalExteriorRepaint}, but it varies a lot with the size of the house and how much prep it needs, and a villa with plenty of detail usually needs plenty. It is an average, not a quote. We look at the house and give you a fixed price. {BUSINESS.scaffolding} A free house wash comes with every full exterior repaint.</p>
+  </div>
+
+  <section class="faq"><div class="wrap">
+    <h2>Villa painting questions</h2>
+    {VILLA_FAQS.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+    <p class="more">More answers on our <a href="/faq/">painting FAQ</a>.</p>
+  </div></section>
+
+  <RingLinks path={path} />
+  <RelatedLinks items={[{"href":"/projects/villa-tindalls-beach/","label":"Tindalls Beach villa","note":"Photos and scope of the job."},{"href":"/projects/199-anzac-villa/","label":"199 Anzac villa","note":"Before and after photos."},{"href":"/faq/","label":"Painting FAQ","note":"Cost, what a quote should include, scaffolding, moisture, lead and asbestos."}]} />
+  <CtaBand source="article-villa-footer" />
+  <script type="application/ld+json" set:html={ld(webPage({ path, name: "Villa painting in north Auckland", description: desc, crumbs: [{ name: "Articles", path: "/articles/" }, { name: "Villa painting", path }] }))} />
+  <script type="application/ld+json" set:html={ld(article({ path, headline: "Villa painting in north Auckland: what to know before you repaint", description: desc, image: `${BUSINESS.url}/img/v-hero.webp`, section: "Villas" }))} />
+  <script type="application/ld+json" set:html={ld(faqPage(VILLA_FAQS))} />
+</Base>

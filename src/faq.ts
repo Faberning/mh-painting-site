@@ -234,3 +234,61 @@ export const RODNEY_FAQS: Faq[] = [
       "Ask for a written quote that shows what's included, especially the prep and the paint system, not just a total. Check they carry public liability insurance: as a Dulux Accredited Painter we have to hold at least $2 million of cover and current company registration, and both are monitored independently. Ask to see recent work near you, and ask what they'll do if they find damage once they start. Be wary of any quote that's vague about prep.",
   },
 ];
+
+export const VILLA_FAQS: Faq[] = [
+  {
+    question: "Does my villa have lead paint?",
+    answer:
+      "Assume it might. WorkSafe's guidance says to treat paintwork on pre-1980 buildings as lead-based unless records or testing show otherwise, and building.govt.nz says older houses are likely to have it, particularly on timber joinery and weatherboards. It doesn't have to be in the top coat: repainting covers earlier layers, so lead can sit underneath a modern finish. If you're not sure, tell the painter before they quote so the prep can be planned properly.",
+  },
+  {
+    question: "Do you have to strip lead paint off a villa before repainting?",
+    answer:
+      "Not always. WorkSafe says lead paint in a house isn't necessarily a danger to health, and that removing it is likely to cause more exposure than leaving it in place. If the old paint is in good condition, the guidance is to overcoat it. If it's flaking or damaged, it needs to come off and be redone. Either way the prep, scraping and sanding, has to be done with dust and debris controlled, and children and pets kept away from the work area.",
+  },
+  {
+    question: "Can a villa be painted a darker colour?",
+    answer:
+      "It's worth asking before you commit. WorkSafe's guidance on overcoating old paintwork says the new top coat should be light in colour to prevent undue thermal stress on the coats underneath. That is about overcoating older paint, not a ban on dark colours. If you want a dark scheme, ask the painter what it means for your house's prep and coating system before you choose.",
+  },
+  {
+    question: "How much does it cost to repaint a villa exterior?",
+    answer:
+      `It depends a great deal on the size of the house and how much prep it needs. Max says a typical exterior repaint comes to ${BUSINESS.typicalExteriorRepaint}, but that is an average, not a quote: a large villa with a lot of fretwork, or one that needs a lot of prep, will cost more. ${BUSINESS.scaffolding} We'll look at the house and give you a fixed quote.`,
+  },
+  {
+    question: "How do you check an old weatherboard villa for moisture before painting?",
+    answer:
+      `We check with ${BUSINESS.moistureChecks} before painting, because fresh paint can hide a moisture problem rather than fix it. ${BUSINESS.moistureResponse} Ask any painter you're considering how they check, and what they'll do if they find something.`,
+  },
+  {
+    question: "How long does a villa repaint take?",
+    answer:
+      `It depends on the size of the house and what the prep turns up. The Tindalls Beach villa on this page took ${BUSINESS.tindalls.weeks} weeks. ${BUSINESS.tindalls.condition} Every house is different, so we give you a realistic timeframe at the quote.`,
+  },
+  {
+    question: "Can you test an old villa for lead and asbestos?",
+    answer:
+      `${BUSINESS.testing} WorkSafe says homes built before 2000 may contain asbestos, and that sanding and water blasting can release the fibres, so it needs checking before work starts. If you think a material may be asbestos, leave it alone until it has been tested.`,
+  },
+  {
+    question: "What primer goes on bare timber on an old villa?",
+    answer:
+      "Dulux's own guidance is the place to start. Its 1Step Prep Water Based Primer, Sealer and Undercoat lists timber as a surface: sand it, fill nail holes with a flexible wood filler, then apply one coat by brush or roller (Dulux does not recommend spraying it onto timber). On an exterior the topcoat has to go on within a week. For very dark, tannin-rich timber Dulux says to use its 1Step Oil-Based Primer, Sealer and Undercoat instead. Which system suits your house depends on the timber and the old paint, so ask any painter to name the primer and topcoat in the quote.",
+  },
+  {
+    question: "How should an old weatherboard villa be washed before painting?",
+    answer:
+      "BRANZ says waterblasting must not be used on weatherboards, because the pressure can drive water through the gaps between boards and around window sashes, and it lists water blasting as a method not to use on lead-based paint. For the wash itself, Dulux Prep Wash is mixed one to one with water, put on with a broom, brush or garden sprayer, left for about 10 minutes without letting it dry, then scrubbed and rinsed. Dulux says to keep the product and washings out of stormwater. It gives no pressure figure, so ask whoever washes your house how they will do it on old boards.",
+  },
+  {
+    question: "How often does a coastal villa need repainting?",
+    answer:
+      "Watch the paint, not the calendar. Our rule of thumb in the 6 signs article is that even good paint generally lasts 7 to 10 years in New Zealand, and less on exposed coastal sites, so a seaward face on the Whangaparāoa Peninsula will want attention sooner than a sheltered one. BRANZ recommends an annual wash to remove dirt, salt spray, moss and mildew, which also keeps small problems easy to see. Chalking, hairline cracks and flaking are the cue to book.",
+  },
+  {
+    question: "How do I choose a painter for a character home?",
+    answer:
+      "Ask what the prep is, in writing, for your house. Ask to see a finished villa or character home, and check Google reviews. We're a Dulux Accredited Painter, which means company registration and public liability cover have been checked, though that doesn't replace asking about prep. You can see the finished villa on this page, and read what the accreditation does and doesn't cover on our Dulux page.",
+  },
+];
