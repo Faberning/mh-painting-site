@@ -118,7 +118,6 @@ export const PROJECTS: Project[] = [
     body: [
       "A bay-front villa at Tindalls Beach, repainted inside and out this year in pale blue, white and charcoal, with a deep teal living room. A four-week job, with all the prep, using Dulux paints.",
       "The west side of the house, which gets a lot of early sun, was in very bad condition. It needed some epoxy repairs, a lot of timber repairs, some replacement timber and a lot of sanding, especially on the windows, doors and frames.",
-      "Read what to know before repainting an older weatherboard villa on our villa page: /villa-painting-whangaparaoa/.",
     ],
   },
 ];

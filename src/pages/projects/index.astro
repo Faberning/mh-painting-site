@@ -18,10 +18,6 @@ const grid = [
     <h1>Our work</h1>
     <p>Real jobs, photographed when the last coat was dry. Each photo starts as a sketch and fills in as you reach it.</p>
   </section>
-  <a class="feat" href="/villa-painting-whangaparaoa/">
-    <img src="/img/v-hero.webp" alt="Pale blue weatherboard villa at Tindalls Beach after a repaint, with white fretwork and a timber deck at sunset" width="1800" height="1200" />
-    <div><h2>A villa on the Whangaparāoa Peninsula</h2><p>Pale blue weatherboards, white fretwork and a charcoal roof. What to know before repainting an older home, and straight answers to what villa owners ask.</p><span class="btn">Read the villa page</span></div>
-  </a>
   <section class="gal"><div class="wrap"><div class="grid">
     {grid.map((g) => <Ph src={`/img/${g.img}.webp`} pencil={`/img/${g.img}-pencil.webp`} alt={g.alt} cls={g.cls} caption={`<b>${g.t}</b>${g.c}`} w={1400} h={933} />)}
   </div></div></section>
