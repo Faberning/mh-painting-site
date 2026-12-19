@@ -3,7 +3,8 @@ import Base from "../../layouts/Base.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import Ph from "../../components/Ph.astro";
 import { PROJECTS } from "../../projects";
-const desc = "Recent painting projects by MH Painting: new builds, repaints and commercial work across north Auckland.";
+import { BUSINESS } from "../../consts";
+const desc = `Exterior and interior painting, roof painting and plastering by Dulux Accredited painters. ${BUSINESS.experienceYears} years of quality work, North Shore to Mangawhai.`;
 const grid = [
   { cls: "p1", img: "manly", alt: "Little Manly cliff house repainted pale blue, exterior", t: "Little Manly cliff house", c: "Repainted inside and out. Just purchased and not yet moved into, so the doors were sprayed for the best possible finish." },
   { cls: "p2", img: "p-mangawhai-estuary-new-build-2", alt: "Mangawhai estuary new build entrance with black cladding and palms", t: "Mangawhai estuary new build", c: "Vertical cedar and hardwood painted black, with the brickwork bagged and skimmed." },
@@ -13,10 +14,13 @@ const grid = [
   { cls: "p6", img: "rise", alt: "Millwater two-storey home with a pool", t: "Millwater", c: "Exterior repaint of a two-storey home." },
 ];
 ---
-<Base title="Our Work" description={desc} path="/projects">
-  <section class="pagehead" aria-label="Our work">
-    <h1>Our work</h1>
-    <p>Real jobs, photographed when the last coat was dry. Each photo starts as a sketch and fills in as you reach it.</p>
+<Base title="Painting Projects, North Shore to Mangawhai" description={desc} path="/projects">
+  <section class="chero chero-r chero-plain" aria-label="Our work">
+    <img class="chero-img" src="/img/projects-hero.webp" alt="A freshly painted open-plan living room with a timber beam, fireplace and shelves" width="2200" height="1467" fetchpriority="high" />
+    <div class="chero-panel">
+      <h1>Recent painting jobs, North Shore to Mangawhai</h1>
+      <p>Exterior and interior repaints, new builds, roof painting and plastering from Dulux Accredited painters with {BUSINESS.experienceYears} years of quality work. Open a job to see what was done.</p>
+    </div>
   </section>
   <section class="gal"><div class="wrap"><div class="grid">
     {grid.map((g) => <Ph src={`/img/${g.img}.webp`} pencil={`/img/${g.img}-pencil.webp`} alt={g.alt} cls={g.cls} caption={`<b>${g.t}</b>${g.c}`} w={1400} h={933} />)}
