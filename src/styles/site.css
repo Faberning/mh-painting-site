@@ -700,7 +700,7 @@ footer .soc{grid-column:auto;margin-top:16px;gap:.9rem}
 
 
 /* Articles hero: the whole house, cut just below the bottom step, panel over the sky */
-@media(min-width:761px){.chero-art{min-height:0;height:calc(72px + 44.87vw);align-items:flex-start;padding-top:calc(72px + 22px);padding-bottom:0}.chero-art .chero-img{object-position:50% 100%}}
+@media(min-width:761px){.chero-art{min-height:0;height:calc(72px + 41.58vw);align-items:flex-start;padding-top:calc(72px + 22px);padding-bottom:0}.chero-art .chero-img{object-position:50% 100%}}
 @media(max-width:760px){.chero-art .chero-img{height:auto;object-position:50% 50%}}
 
 /* Created-by credit, under the social icons */
@@ -712,3 +712,6 @@ footer .credit img{height:34px;width:auto;margin:0;display:block}
 footer .mock{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer .mock .credit{margin:0}
 footer .mock .credit img{height:30px}
+
+/* Articles hero: panel over the sky above the solar panels */
+@media(min-width:761px){.chero-art{justify-content:flex-start}.chero-art .chero-panel{margin-left:calc(55vw - var(--g))}}
