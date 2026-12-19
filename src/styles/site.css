@@ -628,3 +628,20 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
 .maxcard .mc-line{margin:14px 18px 0;padding:12px 0 14px;border-top:1.5px dashed rgba(27,35,39,.35);font-size:.98rem;max-width:none;color:var(--graphite)}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.maxcard{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}.maxcard:hover{transform:translateY(-8px) rotate(.3deg);box-shadow:0 38px 50px -26px rgba(10,50,56,.6)}}
 @media(max-width:860px){.maxcard{max-width:none}}
+
+/* Contact hero: full-width photo, black copy on a flat panel (no gradient over the picture) */
+.chero{position:relative;min-height:clamp(480px,84svh,820px);display:flex;align-items:flex-end;padding:clamp(110px,12vw,160px) var(--gut) clamp(26px,4vw,56px);overflow:clip;background:var(--graphite)}
+.chero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.chero-panel{position:relative;max-width:min(560px,100%);background:rgba(255,255,255,.95);border-radius:14px;padding:clamp(22px,3vw,40px);box-shadow:0 30px 50px -30px rgba(10,30,40,.6);background-image:url(/img/motif-dark.svg);background-size:cover}
+.chero-panel h1{font-size:clamp(2.8rem,6vw,5.6rem);max-width:none}
+.chero-panel p{margin-top:.8em;color:var(--graphite);font-size:clamp(1.05rem,1vw + .7rem,1.35rem);max-width:40ch}
+.chero-panel .btn{margin-top:1.2em;margin-right:10px}
+@media(max-width:760px){
+  .chero{display:block;min-height:0;padding:0;background:var(--paper)}
+  .chero-img{position:static;display:block;height:min(62svh,420px);object-position:80% 50%}
+  .chero-panel{max-width:none;border-radius:0;box-shadow:none;margin-top:0;padding:24px var(--gut) 30px}
+}
+/* keep the header on a clean band above the photo */
+.chero{background:var(--sky);padding-top:calc(78px + clamp(0px,1vw,10px))}
+.chero-img{top:78px;height:calc(100% - 78px)}
+@media(max-width:760px){.chero{padding-top:74px}.chero-img{top:auto;height:min(58svh,400px)}}

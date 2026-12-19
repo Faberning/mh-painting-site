@@ -9,11 +9,14 @@ const r = BUSINESS.reviews;
 const desc = "Get a free quote from MH Painting for new builds and repaints across north Auckland. Call 020 4076 7979 or send a few details.";
 ---
 <Base title="Free Painting Quote, North Auckland" description={desc} path="/contact">
-  <section class="pagehead cgrad">
-    <h1>Get a quote.</h1>
-    <p>We cover {BUSINESS.coverageSummary}. Commercial and residential.</p>
-    <a class="btn" href={tel} style="background:var(--graphite);color:#fff">Call Max {BUSINESS.phone}</a>
-    <a class="btn" href={`mailto:${BUSINESS.email}`} style="background:var(--white);color:var(--graphite)">{BUSINESS.email}</a>
+  <section class="chero">
+    <img class="chero-img" src="/img/contact-hero.webp" alt="Looking out through open double doors from a painted lounge to the sea" width="2200" height="1467" fetchpriority="high" />
+    <div class="chero-panel">
+      <h1>Get a quote.</h1>
+      <p>We cover {BUSINESS.coverageSummary}. Commercial and residential.</p>
+      <a class="btn" href={tel} style="background:var(--graphite);color:#fff">Call Max {BUSINESS.phone}</a>
+      <a class="btn" href={`mailto:${BUSINESS.email}`} style="background:var(--white);color:var(--graphite);box-shadow:inset 0 0 0 1.5px var(--graphite)">{BUSINESS.email}</a>
+    </div>
   </section>
   <section class="band cbrev" id="reviews"><div class="cbwrap">
     <div class="bigstars" role="img" aria-label={`${r.rating.toFixed(1)} out of 5 stars`}>{[0,1,2,3,4].map(() => <span>★</span>)}</div>
