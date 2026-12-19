@@ -1,11 +1,13 @@
 ---
 import { BUSINESS } from "../consts";
+const tel = `tel:${BUSINESS.phone.replace(/\s/g, "")}`;
 ---
 <figure class="maxcard">
   <div class="mc-house"><img src="/img/maxcard-house.webp" alt="A Mangawhai new build with black cedar cladding, painted by MH Painting" width="1800" height="576" loading="lazy" /></div>
   <div class="mc-id">
     <img class="mc-me" src="/img/max-portrait-grey.webp" alt="Max Hindley, director of MH Painting" width="520" height="520" loading="lazy" />
     <div><b>Max Hindley</b><span>Director, {BUSINESS.experienceYears} years of quality work</span></div>
+    <a class="mc-call" href={tel} aria-label={`Call Max on ${BUSINESS.phone}`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><small>Call now</small></a>
   </div>
   <blockquote><p>I am a repeat customer, and value Max's professionalism, trustworthiness, and for consistently doing a great job at a good price.</p><cite>Nick Watson, Google review</cite></blockquote>
   <p class="mc-line">Professionalism and trust, backed by {BUSINESS.experienceYears} years of quality work, Dulux accreditation and full insurance.</p>

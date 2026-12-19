@@ -671,3 +671,13 @@ footer{background:url(/img/motif-dark.svg) center/cover no-repeat,var(--paper)}
 @media(max-width:900px){.cbrev .revs{grid-template-columns:1fr}}
 /* Contact hero photo framing: keep the pendant light clear of the nav */
 @media(min-width:761px){.chero-img{object-position:50% 30%}}
+/* Max card: round call button beside his name */
+.mc-id .mc-call{margin-left:auto;margin-top:50px;display:grid;justify-items:center;gap:3px;text-decoration:none;color:var(--graphite)}
+.mc-call svg{box-sizing:content-box;width:22px;height:22px;padding:11px;border-radius:50%;background:var(--roller);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 8px 14px -8px rgba(168,53,21,.8);transition:transform .25s,background .2s}
+.mc-call small{font-family:var(--f-display);font-weight:700;font-size:.72rem;line-height:1}
+.mc-call:hover svg,.mc-call:focus-visible svg{transform:translateY(-3px);background:#a93515}
+.mc-id{flex-wrap:nowrap}
+.mc-id>div{min-width:0}
+.mc-me{flex:none}
+@media(max-width:560px){.mc-id{gap:10px}.mc-id span{font-size:.88rem}}
+.mc-call small{white-space:nowrap}
