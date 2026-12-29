@@ -68,12 +68,13 @@ const desc = "Get a free quote from MH Painting — new builds and repaints acro
   </main>
   <Footer />
   <style>
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; margin-top: 30px; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 44px; margin-top: 30px; }
+    .contact-grid > * { min-width: 0; }
     .hw { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 14px; }
     .scope-note { margin: 0 0 18px; padding: 12px 14px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 10%, #fff); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font-size: 13px; color: var(--ink); }
     .consent { font-size: 12px; color: var(--inkSoft); margin: 4px 0 14px; }
     .fmsg { margin-top: 14px; font-size: 14px; color: var(--accent); }
-    @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
 
     /* Google reviews carousel — one card at a time, on-brand. */
     .reviews { margin-top: 26px; }

@@ -164,7 +164,7 @@ const b = BUSINESS.brand;
       .back { font-size: 14px; color: var(--accent); font-weight: 600; }
       .field { display: block; margin-bottom: 16px; }
       .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-      .field input, .field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line);
+      .field input, .field textarea { box-sizing: border-box; max-width: 100%; width: 100%; padding: 12px 14px; border: 1px solid var(--line);
         border-radius: 4px; font: inherit; background: #fff; color: var(--ink); }
       .hp { position: absolute; left: -9999px; }
       @media (max-width: 820px) { .grid3 { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; }
